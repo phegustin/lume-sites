@@ -112,12 +112,14 @@
   .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--photo-shade))}
   /* --- Camada 3D experimental (v3d) --- */
   .hero-grid{perspective:1100px}
-  .arch img{transform:scale(1.08);will-change:transform}
+  .arch img{transform:scale(1.12);will-change:transform}
   #embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
   .arch-wrap{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
   .pop-track{perspective:900px}
   .pop-card{will-change:transform}
-  @media (prefers-reduced-motion:reduce){#embers{display:none}.arch-wrap,.pop-card{transform:none!important}}
+  html.motion-off #embers{display:none}
+  html.motion-off .marquee-track{animation:none}
+  html:not(.motion-off) .marquee-track{animation-name:flammaMarquee!important;animation-duration:14s!important;animation-iteration-count:infinite!important}
   .status-chip{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(10,10,10,.72);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
   .status-chip .dot{width:9px;height:9px;border-radius:50%;background:#4ade80}
   .status-chip.is-closed .dot{background:#f87171}
@@ -288,7 +290,7 @@
   .svc-row{transition:transform .2s ease,background-color .2s ease}
   .svc-row:hover{transform:translateX(4px)}
   .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-top:18px}
-  .marquee-track{display:flex;width:max-content;animation:flammaMarquee 24s linear infinite}
+  .marquee-track{display:flex;width:max-content;animation:flammaMarquee 14s linear infinite}
   .marquee-track span{font-family:var(--serif);font-weight:800;letter-spacing:.18em;font-size:15px;padding-right:56px;white-space:nowrap}
   @keyframes flammaMarquee{to{transform:translateX(-50%)}}
   .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--yellow);z-index:90}
@@ -326,6 +328,7 @@
         <div class="hero-actions">
           <a class="btn btn--yellow" href="#servicos">Ver serviços e preços</a>
           <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=LP+Barbearia+Av+Muiraquitã+Santarém+PA" target="_blank" rel="noopener">Como chegar</a>
+          <button class="btn btn--ghost" id="motionToggle" type="button" aria-pressed="true" style="flex:1 1 100%">Movimento 3D: Ligado</button>
         </div>
         <div class="hero-meta">
           <span><strong>Hoje</strong> <span id="todayHours">09h às 19h30</span></span>
@@ -734,7 +737,7 @@
 /* Camada 3D experimental (v3d): parallax + tilt leve + brasas. Sem efeito com reduced-motion. */
 (function(){
   "use strict";
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && location.search.indexOf("motion=1") === -1) return;
+  var motionOff = function(){ return document.documentElement.classList.contains("motion-off"); };
   var hero = document.querySelector(".hero");
   var archWrap = document.querySelector(".arch-wrap");
   var archImg = document.querySelector(".arch img");
@@ -742,7 +745,7 @@
 
   var px = 0, py = 0, scrollYp = 0, rafId = null;
   function applyImg(){
-    archImg.style.transform = "translate3d(" + (px*-14) + "px," + (py*-10 + scrollYp) + "px,0) scale(1.08)";
+    archImg.style.transform = motionOff() ? "scale(1.12)" : "translate3d(" + (px*-22) + "px," + (py*-16 + scrollYp) + "px,0) scale(1.12)";
   }
   function requestApply(){
     if(rafId) return;
@@ -752,12 +755,13 @@
   var finePointer = window.matchMedia("(pointer: fine)").matches;
   if(finePointer){
     hero.addEventListener("pointermove", function(e){
+      if(motionOff()) return;
       var r = hero.getBoundingClientRect();
       var mx = (e.clientX - r.left) / r.width - .5;
       var my = (e.clientY - r.top) / r.height - .5;
       px = mx; py = my;
-      archWrap.style.setProperty("--ry", (mx*7).toFixed(2) + "deg");
-      archWrap.style.setProperty("--rx", (-my*6).toFixed(2) + "deg");
+      archWrap.style.setProperty("--ry", (mx*11).toFixed(2) + "deg");
+      archWrap.style.setProperty("--rx", (-my*9).toFixed(2) + "deg");
       requestApply();
     });
     hero.addEventListener("pointerleave", function(){
@@ -768,10 +772,11 @@
     });
     document.querySelectorAll(".pop-card").forEach(function(card){
       card.addEventListener("pointermove", function(e){
+        if(motionOff()) return;
         var r = card.getBoundingClientRect();
         var mx = (e.clientX - r.left) / r.width - .5;
         var my = (e.clientY - r.top) / r.height - .5;
-        card.style.transform = "rotateX(" + (-my*7).toFixed(2) + "deg) rotateY(" + (mx*7).toFixed(2) + "deg)";
+        card.style.transform = "rotateX(" + (-my*10).toFixed(2) + "deg) rotateY(" + (mx*10).toFixed(2) + "deg)";
       });
       card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
     });
@@ -781,7 +786,7 @@
     var r = hero.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var p = (r.top + r.height/2 - vh/2) / vh;
-    scrollYp = Math.max(-18, Math.min(18, p*18));
+    scrollYp = motionOff() ? 0 : Math.max(-34, Math.min(34, p*34));
     requestApply();
   }
   window.addEventListener("scroll", onScroll, {passive:true});
@@ -793,12 +798,12 @@
     var ctx = canvas.getContext("2d");
     var W = 0, H = 0, parts = [], visible = true;
     function seed(){
-      var n = window.innerWidth < 640 ? 16 : 38;
+      var n = window.innerWidth < 640 ? 20 : 54;
       parts = [];
       for(var i=0;i<n;i++){
         parts.push({
           x: Math.random()*W, y: Math.random()*H,
-          r: .8 + Math.random()*1.7, s: .25 + Math.random()*.6,
+          r: .9 + Math.random()*2.6, s: .35 + Math.random()*.85,
           ph: Math.random()*6.28,
           c: Math.random() < .5 ? "255,122,26" : "255,206,0"
         });
@@ -814,6 +819,7 @@
       seed();
     }
     function tick(t){
+      if(motionOff()){ ctx.clearRect(0,0,W,H); requestAnimationFrame(tick); return; }
       if(visible && !document.hidden){
         ctx.clearRect(0,0,W,H);
         for(var i=0;i<parts.length;i++){
@@ -822,7 +828,7 @@
           p.x += Math.sin(t/700 + p.ph) * .25;
           if(p.y < -6){ p.y = H + 6; p.x = Math.random()*W; }
           if(p.x < -6) p.x = W + 6; else if(p.x > W + 6) p.x = -6;
-          var a = .35 + .3 * (0.5 + 0.5*Math.sin(t/300 + p.ph));
+          var a = .45 + .35 * (0.5 + 0.5*Math.sin(t/300 + p.ph));
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, 6.283);
           ctx.fillStyle = "rgba(" + p.c + "," + a.toFixed(3) + ")";
@@ -844,7 +850,7 @@
 /* Extras dinâmicos da versão de teste: reveal 3D, spotlight, magnético e progresso de leitura. */
 (function(){
   "use strict";
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && location.search.indexOf("motion=1") === -1) return;
+  var motionOff = function(){ return document.documentElement.classList.contains("motion-off"); };
   document.documentElement.classList.add("anim");
 
   var revealIO = new IntersectionObserver(function(entries){
@@ -861,6 +867,7 @@
   var spot = document.querySelector(".spotlight");
   if(hero && spot && window.matchMedia("(pointer: fine)").matches){
     hero.addEventListener("pointermove", function(e){
+      if(motionOff()) return;
       var r = hero.getBoundingClientRect();
       hero.style.setProperty("--spotx", (((e.clientX-r.left)/r.width)*100).toFixed(1) + "%");
       hero.style.setProperty("--spoty", (((e.clientY-r.top)/r.height)*100).toFixed(1) + "%");
@@ -894,6 +901,26 @@
   }
   window.addEventListener("scroll", onProgress, {passive:true});
   onProgress();
+
+  var toggleBtn = document.getElementById("motionToggle");
+  if(toggleBtn){
+    toggleBtn.addEventListener("click", function(){
+      var off = document.documentElement.classList.toggle("motion-off");
+      toggleBtn.setAttribute("aria-pressed", String(!off));
+      toggleBtn.textContent = off ? "Movimento 3D: Desligado" : "Movimento 3D: Ligado";
+      if(off){
+        document.documentElement.classList.remove("anim");
+        document.querySelectorAll(".pop-card").forEach(function(c){ c.style.transform = ""; });
+        var aw = document.querySelector(".arch-wrap");
+        if(aw){ aw.style.setProperty("--rx", "0deg"); aw.style.setProperty("--ry", "0deg"); }
+        var ai = document.querySelector(".arch img");
+        if(ai) ai.style.transform = "scale(1.12)";
+      } else {
+        document.documentElement.classList.add("anim");
+        document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); });
+      }
+    });
+  }
 })();
 </script>
 </body>
