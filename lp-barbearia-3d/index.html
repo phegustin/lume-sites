@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="LP Barbearia em Santarém-PA. Cabelo e barba no capricho — escolha o serviço, o dia e o horário preferido e confirme pelo WhatsApp.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://phegustin.github.io/lume-sites/lp-barbearia/">
+<link rel="icon" href="logo-badge.jpg" type="image/jpeg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="LP Barbearia — Santarém-PA">
+<meta property="og:description" content="Cabelo e barba no capricho. Agende pelo site e confirme pelo WhatsApp.">
+<meta property="og:url" content="https://phegustin.github.io/lume-sites/lp-barbearia/">
+<meta property="og:image" content="https://phegustin.github.io/lume-sites/lp-barbearia/storefront.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LP Barbearia — Santarém-PA">
+<meta name="twitter:description" content="Cabelo e barba no capricho. Agende pelo site e confirme pelo WhatsApp.">
+<meta name="twitter:image" content="https://phegustin.github.io/lume-sites/lp-barbearia/storefront.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  "name": "LP Barbearia",
+  "priceRange": "$$",
+  "telephone": "+55 93 98814-0517",
+  "url": "https://phegustin.github.io/lume-sites/lp-barbearia/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Muiraquitã",
+    "addressLocality": "Santarém",
+    "addressRegion": "PA",
+    "postalCode": "68015-680",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "12:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/lp_barbearia_"],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "133" }
+}
+</script>
+<title>LP Barbearia — Santarém-PA</title>
+<style>
+  /* V2 — editorial vintage da barbearia: papel/preto, amarelo da fachada,
+     serifada de sistema nos títulos, foto em arco e ticket de agendamento. */
+  :root{
+    color-scheme:light dark;
+    --bg:#f4efe3; --cell:#fffdf4; --ink:#141310; --muted:rgba(20,19,16,.66);
+    --line:rgba(20,19,16,.22); --fill:rgba(20,19,16,.08);
+    --yellow:#ffce00; --yellow-deep:#7a5c00; --accent:#8a6100;
+    --photo-shade:rgba(10,10,10,.55);
+    --serif:ui-serif,"New York",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0b0b; --cell:#161614; --ink:#f5f2e9; --muted:rgba(245,242,233,.66);
+      --line:rgba(245,242,233,.22); --fill:rgba(245,242,233,.10);
+      --yellow:#ffce00; --yellow-deep:#ffce00; --accent:#ffce00;
+      --photo-shade:rgba(0,0,0,.55);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+  input,textarea,select{-webkit-user-select:text;user-select:text}
+  img{display:block;max-width:100%}
+  a{color:var(--yellow-deep)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  h1,h2,h3{font-family:var(--serif)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 18px calc(env(safe-area-inset-bottom) + 104px)}
+  .stripe{height:14px;background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,#111 14px 28px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* Topo */
+  .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .brand-logo{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--yellow);background:#fff;flex:none}
+  .wordmark{font-family:var(--serif);font-weight:800;letter-spacing:.06em;font-size:18px;line-height:1.1}
+  .wordmark small{display:block;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+  .topbar nav{display:none;gap:22px;margin-left:auto}
+  .topbar nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 2px;border-bottom:3px solid transparent}
+  .topbar nav a:hover{border-bottom-color:var(--yellow)}
+  .demo-pill{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--yellow-deep);border:1.5px solid var(--yellow);border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;font:700 15px/1 var(--sans);cursor:pointer;text-decoration:none;text-transform:uppercase;letter-spacing:.05em;transition:transform .15s ease-out,opacity .15s}
+  .btn:active{transform:scale(.97)}
+  .btn--yellow{background:var(--yellow);color:#111}
+  .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn--block{width:100%}
+  .btn[disabled],.btn.disabled{opacity:.4;pointer-events:none}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:28px 0 30px}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.6px);background-size:22px 22px;opacity:.45;pointer-events:none}
+  .hero-grid{z-index:1}
+  .hero-grid{position:relative;display:grid;gap:26px;align-items:center}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow-deep);margin:0 0 10px}
+  .eyebrow::before{content:"";width:34px;height:3px;background:var(--yellow)}
+  h1{font-size:clamp(38px,8.5vw,68px);line-height:.98;letter-spacing:-.01em;margin:0 0 14px;font-weight:800}
+  h1 em{color:var(--yellow-deep);font-style:italic}
+  @media (prefers-color-scheme:dark){ h1 em{color:var(--yellow)} }
+  .lede{font-size:17px;color:var(--muted);max-width:30rem;margin:0 0 20px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-actions .btn{flex:1 1 180px;min-height:54px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;font-weight:600;color:var(--muted)}
+  .hero-meta strong{color:var(--ink)}
+  .arch-wrap{position:relative}
+  .arch-wrap::before{content:"";position:absolute;inset:10px -12px -12px 12px;border:2px solid var(--yellow);border-radius:190px 190px 22px 22px}
+  .arch{position:relative;height:380px;border-radius:190px 190px 22px 22px;overflow:hidden;border:1px solid var(--line)}
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+  .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--photo-shade))}
+  /* --- Camada 3D experimental (v3d) --- */
+  .hero-grid{perspective:1100px}
+  .arch img{transform:scale(1.08);will-change:transform}
+  #embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .arch-wrap{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
+  .pop-track{perspective:900px}
+  .pop-card{will-change:transform}
+  @media (prefers-reduced-motion:reduce){#embers{display:none}.arch-wrap,.pop-card{transform:none!important}}
+  .status-chip{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(10,10,10,.72);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+  .status-chip .dot{width:9px;height:9px;border-radius:50%;background:#4ade80}
+  .status-chip.is-closed .dot{background:#f87171}
+  .rating-badge{position:absolute;right:14px;bottom:64px;z-index:2;background:var(--yellow);color:#111;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;text-align:center;line-height:1.15}
+  .rating-badge small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em}
+
+  .section{margin-top:38px;scroll-margin-top:88px}
+  .section-head{margin:0 2px 14px}
+  .section-head h2{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+  .section-head h2 .num{color:var(--yellow-deep);font-family:var(--sans);font-size:14px;font-weight:800;vertical-align:super;margin-right:6px}
+  @media (prefers-color-scheme:dark){ .section-head h2 .num{color:var(--yellow)} }
+  .section-head p{margin:0;color:var(--muted);font-size:15px}
+
+  /* Galeria polaroid */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .polaroid{background:#fff;padding:8px 8px 26px;border:1px solid rgba(0,0,0,.15);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+  .polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .polaroid:nth-child(1){transform:rotate(-2deg)}
+  .polaroid:nth-child(2){transform:rotate(1.5deg)}
+  .polaroid:nth-child(3){transform:rotate(-1deg)}
+  @media (prefers-reduced-motion:reduce){ .polaroid{transform:none} }
+
+  /* Mais pedidos: carrossel horizontal */
+  .pop-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .pop-track::-webkit-scrollbar{display:none}
+  .pop-card{scroll-snap-align:start;background:var(--cell);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .pop-card[hidden]{display:none}
+  .pop-card img{width:100%;height:150px;object-fit:cover}
+  .pop-body{padding:14px}
+  .pop-body h3{margin:0 0 4px;font-size:19px}
+  .pop-body p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.4}
+  .pop-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .pop-meta .price{font-family:var(--serif);font-size:22px;font-weight:800}
+  .pop-meta .dur{color:var(--muted);font-size:13px;font-weight:600}
+  .sel-btn{width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 14px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+  .sel-btn[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#111}
+  .sel-btn:active{transform:scale(.98)}
+
+  /* Tabela de preços */
+  .field{width:100%;min-height:52px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--cell);color:var(--ink);font:400 16px/1.2 var(--sans)}
+  .field::placeholder{color:var(--muted)}
+  .field:focus{outline:3px solid var(--accent);outline-offset:1px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 2px 8px;border-bottom:2px solid var(--line)}
+  .tabs button{min-height:44px;padding:6px 2px;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:700 15px/1 var(--sans);cursor:pointer}
+  .tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--yellow)}
+  .board-group{margin-top:16px}
+  .board-group > h3{font-size:13px;font-family:var(--sans);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow-deep);margin:0 2px 6px}
+  @media (prefers-color-scheme:dark){ .board-group > h3{color:var(--yellow)} }
+  .board-group[hidden]{display:none}
+  .svc-row{width:100%;display:flex;align-items:baseline;gap:10px;min-height:56px;padding:12px 12px;background:transparent;border:0;border-left:5px solid transparent;border-bottom:1px solid var(--line);color:var(--ink);font:400 16px/1.3 var(--sans);text-align:left;cursor:pointer}
+  .svc-row[hidden]{display:none}
+  .svc-row .nm{font-weight:700}
+  .svc-row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+  .svc-row .dt{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .svc-row .pr{font-family:var(--serif);font-weight:800;font-size:18px;white-space:nowrap}
+  .svc-row[aria-pressed="true"]{background:var(--fill);border-left-color:var(--yellow)}
+  .svc-row[aria-pressed="true"] .pr{color:var(--yellow-deep)}
+  @media (prefers-color-scheme:dark){ .svc-row[aria-pressed="true"] .pr{color:var(--yellow)} }
+  .hint{color:var(--muted);font-size:14px;margin:10px 2px 0}
+
+  /* Ticket de agendamento */
+  .ticket{background:var(--cell);border:1.5px solid var(--ink);border-radius:18px;padding:20px 18px;position:relative}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:118px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+  .ticket::before{left:-12px;border-right:1.5px solid var(--ink)}
+  .ticket::after{right:-12px;border-left:1.5px solid var(--ink)}
+  .stamps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .stamp{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:6px;padding:5px 9px;transform:rotate(-1.5deg)}
+  .stamp.on{background:var(--yellow);border-color:var(--yellow);color:#111}
+  .sum-list{display:grid;gap:6px}
+  .sum-line{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line)}
+  .sum-line .grow{flex:1;min-width:0}
+  .sum-line strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sum-line small{color:var(--muted)}
+  .remove-btn{width:44px;height:44px;flex:none;border:1.5px solid var(--line);border-radius:50%;background:transparent;color:var(--yellow-deep);font-size:18px;font-weight:800;cursor:pointer}
+  @media (prefers-color-scheme:dark){ .remove-btn{color:var(--yellow)} }
+  .empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted)}
+  .total-row{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 4px;font-weight:700;border-top:2px solid var(--ink);padding-top:12px}
+  .total-row output{font-family:var(--serif);font-size:24px;font-weight:800}
+  .flabel{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
+  .seg2{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+  .seg2 button{min-height:50px;padding:0 10px;background:transparent;border:0;color:var(--ink);font:700 14px/1.2 var(--sans);cursor:pointer}
+  .seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+  @media (prefers-color-scheme:dark){ .seg2 button[aria-pressed="true"]{background:var(--yellow);color:#111} }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip-btn{min-height:50px;min-width:66px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 15px/1.2 var(--sans);cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .chip-btn small{font-size:11px;font-weight:600;color:var(--muted)}
+  .chip-btn[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#111}
+  .chip-btn[aria-pressed="true"] small{color:rgba(17,17,17,.7)}
+  .chip-btn:active{transform:scale(.97)}
+  .slot-group{margin-top:12px}
+  .slot-group h4{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  textarea.field{padding-top:12px;min-height:64px;resize:vertical}
+  .perf{border-top:2px dashed var(--line);margin-top:18px;padding-top:4px}
+
+  /* Avaliações */
+  .review-panel{background:#111;color:#f5f2e9;border-radius:20px;padding:26px 22px;text-align:center;border:1px solid #000}
+  .review-panel .score{font-family:var(--serif);font-size:64px;font-weight:800;line-height:1;color:var(--yellow)}
+  .review-panel .stars{color:var(--yellow);font-size:24px;letter-spacing:4px}
+  .review-panel p{margin:6px 0 0;color:rgba(245,242,233,.75)}
+  .review-panel .btn{margin-top:16px}
+
+  /* Informações */
+  .map-frame{width:100%;height:280px;border:0;border-radius:16px;display:block;background:var(--fill)}
+  .info-grid{display:grid;gap:14px;margin-top:14px}
+  .board{background:var(--cell);border:1.5px solid var(--ink);border-radius:16px;padding:16px}
+  .board h3{margin:0 0 10px;font-size:13px;font-family:var(--sans);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .hours{display:grid;gap:4px;font-size:15px}
+  .hours span{display:flex;justify-content:space-between;gap:16px;padding:6px 2px;border-bottom:1px dotted var(--line)}
+  .hours .today{color:var(--yellow-deep);font-weight:800}
+  @media (prefers-color-scheme:dark){ .hours .today{color:var(--yellow)} }
+  .contact-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 2px;border-bottom:1px dotted var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+  .contact-row small{display:block;color:var(--muted);font-weight:500}
+  .contact-row .go{color:var(--yellow-deep);font-weight:800}
+  @media (prefers-color-scheme:dark){ .contact-row .go{color:var(--yellow)} }
+
+  footer.site{margin-top:34px;border-top:2px solid var(--ink);padding-top:16px;color:var(--muted);font-size:13px;line-height:1.55}
+
+  /* Barra fixa + bottom bar */
+  .order-bar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;background:var(--yellow);color:#111;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-top:2px solid #111}
+  .order-bar.show{display:flex}
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:44;display:flex;background:#111;border-top:2px solid var(--yellow);padding-bottom:env(safe-area-inset-bottom)}
+  .bottombar a{position:relative;flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:rgba(245,242,233,.65);text-decoration:none;font-size:11px;font-weight:700}
+  .bottombar a svg{width:22px;height:22px}
+  .bottombar a[aria-current="true"]{color:var(--yellow)}
+  .bottombar a[aria-current="true"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:4px;background:var(--yellow)}
+  .count-badge{position:absolute;top:6px;right:calc(50% - 26px);min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--yellow);color:#111;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center}
+  .count-badge.show{display:inline-flex}
+
+  @media (max-width:640px){
+    .wrap{padding-inline:14px}
+    .topbar{padding-inline:12px}
+    .wordmark small{display:none}
+    .demo-pill{display:none}
+    .arch{height:330px}
+    .ghost{font-size:26vw}
+  }
+  @media (min-width:900px){
+    .topbar nav{display:flex}
+    .demo-pill{margin-left:0}
+    .topbar{padding-inline:max(28px, calc((100vw - 1240px) / 2 + 28px))}
+    .wrap{max-width:1240px;padding-inline:28px;padding-bottom:48px}
+    .bottombar{display:none}
+    .order-bar{left:auto;right:22px;bottom:22px;width:auto;border:2px solid #111;border-radius:12px;padding:0 22px}
+    .hero{padding:36px 0 40px}
+    .hero-grid{grid-template-columns:1.08fr .92fr;gap:56px}
+    h1{font-size:clamp(2.7rem,4.3vw,4rem)}
+    .arch{height:clamp(460px,54vh,580px)}
+    .ticket{max-width:880px;margin-inline:auto}
+    .review-panel{max-width:880px;margin-inline:auto}
+    .info-grid{grid-template-columns:1fr 1fr}
+    .pop-track{grid-auto-columns:300px}
+  }
+  @media (min-width:1500px){
+    .topbar{padding-inline:max(28px, calc((100vw - 1440px) / 2 + 28px))}
+    .wrap{max-width:1440px}
+    .hero-grid{gap:72px}
+    h1{font-size:clamp(3.2rem,3.6vw,4.6rem)}
+    .arch{height:600px}
+  }
+  /* --- Extras dinâmicos da versão de teste --- */
+  .wrap{perspective:1000px}
+  html.anim [data-reveal]{opacity:0;transform:translateY(26px) rotateX(6deg)}
+  html.anim [data-reveal].in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+  .spotlight{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--spotx,50%) var(--spoty,50%),rgba(255,206,0,.16),transparent 62%);opacity:var(--spot-o,0);transition:opacity .4s ease}
+  .arch{transform-style:preserve-3d}
+  .rating-badge,.status-chip{transform:translateZ(28px)}
+  .pop-card{transition:transform .35s ease}
+  .svc-row{transition:transform .2s ease,background-color .2s ease}
+  .svc-row:hover{transform:translateX(4px)}
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-top:18px}
+  .marquee-track{display:flex;width:max-content;animation:flammaMarquee 24s linear infinite}
+  .marquee-track span{font-family:var(--serif);font-weight:800;letter-spacing:.18em;font-size:15px;padding-right:56px;white-space:nowrap}
+  @keyframes flammaMarquee{to{transform:translateX(-50%)}}
+  .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--yellow);z-index:90}
+  .btn--yellow.magnetic{transform:translate(var(--magx,0px),var(--magy,0px))}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    html{scroll-behavior:auto}
+    .polaroid{transform:none}
+    .marquee-track{animation:none}
+    .spotlight{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <img class="brand-logo" src="logo-badge.jpg" alt="Logo LP Barbearia" width="46" height="46">
+  <div class="wordmark">LP BARBEARIA<small>DESDE 2022 · SANTARÉM-PA</small></div>
+  <nav aria-label="Seções do site">
+    <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#informacoes">Informações</a>
+  </nav>
+  <span class="demo-pill">DEMONSTRAÇÃO LUME</span>
+  <a class="btn btn--yellow" href="#servicos" style="min-height:46px">Agendar</a>
+</header>
+
+<main class="wrap" id="inicio">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Cabelo · Barba · Estilo</p>
+        <h1 id="titulo">Seu próximo corte <em>começa aqui.</em></h1>
+        <p class="lede">Escolha o serviço, o dia e o horário preferido — a gente confirma pelo WhatsApp. Sem fila, sem enrolação.</p>
+        <div class="hero-actions">
+          <a class="btn btn--yellow" href="#servicos">Ver serviços e preços</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=LP+Barbearia+Av+Muiraquitã+Santarém+PA" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>Hoje</strong> <span id="todayHours">09h às 19h30</span></span>
+          <span><strong>Endereço</strong> Av. Muiraquitã</span>
+          <span><strong>Instagram</strong> @lp_barbearia_</span>
+        </div>
+      </div>
+      <div class="arch-wrap">
+        <div class="arch">
+          <img src="storefront.jpg" alt="Fachada da LP Barbearia em preto e amarelo, com a logo na placa" fetchpriority="high">
+          <canvas id="embers" aria-hidden="true"></canvas>
+          <span class="status-chip" style="left:14px;top:14px;bottom:auto;background:var(--yellow);color:#141310">TESTE 3D</span>
+          <div class="rating-badge">5,0<small>133 avaliações</small></div>
+          <span class="status-chip" id="statusChip"><span class="dot" aria-hidden="true"></span><span id="statusText">Verificando horário…</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>CORTE · BARBA · ESTILO · DESDE 2022 · CORTE · BARBA · ESTILO · DESDE 2022 ·&nbsp;</span><span>CORTE · BARBA · ESTILO · DESDE 2022 · CORTE · BARBA · ESTILO · DESDE 2022 ·&nbsp;</span></div></div>
+
+  <section class="section" id="galeria" aria-labelledby="galeria-titulo">
+    <div class="section-head"><h2 id="galeria-titulo"><span class="num">01</span>Direto da cadeira</h2><p>Um gostinho do que sai daqui.</p></div>
+    <div class="gallery">
+      <figure class="polaroid" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=80" alt="Interior de barbearia com cadeiras"></figure>
+      <figure class="polaroid" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Barbeiro desenhando a barba do cliente"></figure>
+      <figure class="polaroid" style="margin:0"><img loading="lazy" src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=700&q=80" alt="Barbeiro finalizando um corte com máquina"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="servicos" aria-labelledby="servicos-titulo">
+    <div class="section-head"><h2 id="servicos-titulo"><span class="num">02</span>Serviços &amp; preços</h2><p>Os mais procurados primeiro. Toque em Selecionar para montar seu horário. · <a href="#avaliacoes">★ 5,0 no Google</a></p></div>
+
+    <div class="pop-track" id="popTrack" aria-label="Serviços mais procurados">
+      <article class="pop-card" data-cat="corte" data-name="Fade / navalhado" data-search="fade navalhado degradê disfarçado">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=800&q=80" alt="Barbeiro fazendo fade com máquina">
+        <div class="pop-body"><h3>Fade / navalhado</h3><p>Degradê disfarçado no capricho, desenhado pro seu formato de rosto.</p>
+          <div class="pop-meta"><span class="price">R$ 50</span><span class="dur">45 min</span></div>
+          <button class="sel-btn" type="button" data-service="Fade / navalhado" data-price="50" data-duration="45" aria-pressed="false">Selecionar</button></div>
+      </article>
+      <article class="pop-card" data-cat="barba" data-name="Combo corte + barba" data-search="combo corte barba completo pacote">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Ambiente completo da barbearia">
+        <div class="pop-body"><h3>Combo corte + barba</h3><p>O ritual completo: corte, barba desenhada e finalização com lavagem.</p>
+          <div class="pop-meta"><span class="price">R$ 75</span><span class="dur">70 min</span></div>
+          <button class="sel-btn" type="button" data-service="Combo corte + barba" data-price="75" data-duration="70" aria-pressed="false">Selecionar</button></div>
+      </article>
+      <article class="pop-card" data-cat="corte" data-name="Corte social + acabamento" data-search="corte social acabamento tesoura maquina">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Corte social sendo feito na barbearia">
+        <div class="pop-body"><h3>Corte social + acabamento</h3><p>O clássico bem feito, com acabamento na navalha e lavagem final.</p>
+          <div class="pop-meta"><span class="price">R$ 45</span><span class="dur">40 min</span></div>
+          <button class="sel-btn" type="button" data-service="Corte social + acabamento" data-price="45" data-duration="40" aria-pressed="false">Selecionar</button></div>
+      </article>
+    </div>
+
+    <label class="flabel" for="svcSearch">Buscar um serviço</label>
+    <input class="field" id="svcSearch" type="search" placeholder="Ex.: fade, barba, sobrancelha…" aria-label="Buscar serviço">
+    <div class="tabs" role="group" aria-label="Filtrar serviços" id="svcFilters">
+      <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="corte" aria-pressed="false">Corte</button>
+      <button type="button" data-filter="barba" aria-pressed="false">Barba</button>
+      <button type="button" data-filter="extras" aria-pressed="false">Extras</button>
+    </div>
+
+    <div id="board">
+      <div class="board-group" data-group="corte">
+        <h3>Corte</h3>
+        <button type="button" class="svc-row" data-service="Corte social + acabamento" data-price="45" data-duration="40" data-cat="corte" data-search="corte social acabamento tesoura maquina" aria-pressed="false"><span class="nm">Corte social + acabamento</span><span class="dots"></span><span class="dt">40 min</span><span class="pr">R$ 45</span></button>
+        <button type="button" class="svc-row" data-service="Fade / navalhado" data-price="50" data-duration="45" data-cat="corte" data-search="fade navalhado degradê disfarçado" aria-pressed="false"><span class="nm">Fade / navalhado</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 50</span></button>
+        <button type="button" class="svc-row" data-service="Corte na tesoura" data-price="50" data-duration="45" data-cat="corte" data-search="tesoura social clássico" aria-pressed="false"><span class="nm">Corte na tesoura</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 50</span></button>
+        <button type="button" class="svc-row" data-service="Corte kids" data-price="35" data-duration="30" data-cat="corte" data-search="kids infantil criança" aria-pressed="false"><span class="nm">Corte kids</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 35</span></button>
+      </div>
+      <div class="board-group" data-group="barba">
+        <h3>Barba</h3>
+        <button type="button" class="svc-row" data-service="Combo corte + barba" data-price="75" data-duration="70" data-cat="barba" data-search="combo corte barba completo pacote" aria-pressed="false"><span class="nm">Combo corte + barba</span><span class="dots"></span><span class="dt">70 min</span><span class="pr">R$ 75</span></button>
+        <button type="button" class="svc-row" data-service="Barba desenhada" data-price="40" data-duration="30" data-cat="barba" data-search="barba desenho navalha toalha alinhamento" aria-pressed="false"><span class="nm">Barba desenhada</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 40</span></button>
+        <button type="button" class="svc-row" data-service="Barboterapia" data-price="55" data-duration="45" data-cat="barba" data-search="barboterapia massagem esfoliação hidratação" aria-pressed="false"><span class="nm">Barboterapia</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 55</span></button>
+      </div>
+      <div class="board-group" data-group="extras">
+        <h3>Extras</h3>
+        <button type="button" class="svc-row" data-service="Sobrancelha" data-price="20" data-duration="15" data-cat="extras" data-search="sobrancelha desenho alinhamento" aria-pressed="false"><span class="nm">Sobrancelha</span><span class="dots"></span><span class="dt">15 min</span><span class="pr">R$ 20</span></button>
+        <button type="button" class="svc-row" data-service="Pigmentação de barba" data-price="35" data-duration="30" data-cat="extras" data-search="pigmentação barba cobertura cor" aria-pressed="false"><span class="nm">Pigmentação de barba</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 35</span></button>
+      </div>
+    </div>
+    <p class="hint" id="svcEmptyHint" hidden>Nenhum serviço encontrado para essa busca. Toque em “Todos” para ver a lista completa.</p>
+  </section>
+
+  <div class="stripe" aria-hidden="true" style="margin-top:38px"></div>
+
+  <section class="section" id="agendar" aria-labelledby="agendar-titulo">
+    <div class="section-head"><h2 id="agendar-titulo"><span class="num">03</span>Seu agendamento</h2><p>Escolha data e horário — a gente confirma no WhatsApp.</p></div>
+    <div class="ticket">
+      <div class="stamps" aria-hidden="true"><span class="stamp on">1 · Serviço</span><span class="stamp on">2 · Data e hora</span><span class="stamp">3 · Confirmar</span></div>
+      <div id="sumEmpty" class="empty">Nenhum serviço selecionado ainda.<br>Toque em um serviço acima para começar.</div>
+      <div id="sumList" class="sum-list" aria-live="polite"></div>
+      <div class="total-row"><span>Total estimado</span><output id="sumTotal">R$ 0 · 0 min</output></div>
+
+      <span class="flabel" id="proLabel">Com quem prefere?</span>
+      <div class="seg2" role="group" aria-labelledby="proLabel" id="proGroup">
+        <button type="button" data-pro="primeiro" aria-pressed="true">Primeiro disponível</button>
+        <button type="button" data-pro="preferencia" aria-pressed="false">Tenho preferência</button>
+      </div>
+      <div id="proPrefWrap" hidden>
+        <label class="flabel" for="proPref">Nome do profissional</label>
+        <input class="field" id="proPref" type="text" placeholder="Ex.: nome do barbeiro">
+      </div>
+
+      <span class="flabel" id="dateLabel">Dia</span>
+      <div class="chips" id="dateChips" role="group" aria-labelledby="dateLabel"></div>
+      <span class="flabel" id="timeLabel">Horário preferido</span>
+      <div id="timeChips"><p class="hint">Escolha um dia para ver os horários.</p></div>
+
+      <div class="perf">
+        <label class="flabel" for="custName">Seu nome</label>
+        <input class="field" id="custName" type="text" autocomplete="name" placeholder="Ex.: João Silva">
+        <label class="flabel" for="custPhone">WhatsApp (opcional)</label>
+        <input class="field" id="custPhone" type="tel" autocomplete="tel" placeholder="(93) 9xxxx-xxxx">
+        <label class="flabel" for="custNote">Observações</label>
+        <textarea class="field" id="custNote" placeholder="Ex.: referência de estilo, alergia a algum produto…"></textarea>
+        <a class="btn btn--yellow btn--block" id="checkoutBtn" href="#" target="_blank" rel="noopener" aria-disabled="true" style="margin-top:16px;opacity:.45;pointer-events:none">Solicitar agendamento</a>
+        <p style="margin:10px 2px 0;color:var(--muted);font-size:13px">Horário sujeito à confirmação da barbearia. Se estiver ocupado, oferecemos o próximo disponível.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+    <div class="section-head"><h2 id="avaliacoes-titulo"><span class="num">04</span>Quem já foi, aprovou</h2><p>Nota pública da LP Barbearia no Google.</p></div>
+    <div class="review-panel">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <div class="score" aria-label="Nota 5 de 5">5,0</div>
+      <p><strong>133 avaliações</strong> no Google</p>
+      <p>Corte, atendimento e ambiente elogiados pelos clientes.</p>
+      <a class="btn btn--yellow" href="https://www.google.com/maps/search/?api=1&amp;query=LP+Barbearia+Santarém+PA" target="_blank" rel="noopener">Ver avaliações no Google</a>
+      <p style="font-size:12px;margin-top:12px">Nota exibida conforme a listagem pública no Google.</p>
+    </div>
+  </section>
+
+  <section class="section" id="informacoes" aria-labelledby="info-titulo">
+    <div class="section-head"><h2 id="info-titulo"><span class="num">05</span>Informações</h2><p>Endereço, horários e canais oficiais.</p></div>
+    <div class="board" style="padding:10px">
+      <iframe class="map-frame" title="Mapa: LP Barbearia, Av. Muiraquitã, Santarém-PA" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://maps.google.com/maps?q=LP%20Barbearia%2C%20Av%20Muiraquit%C3%A3%2C%20Santar%C3%A9m%20PA&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+    <div class="info-grid">
+      <div class="board">
+        <h3>Horário de funcionamento</h3>
+        <div class="hours" id="hoursList">
+          <span data-day="1"><b>Segunda</b><span>09h às 19h30</span></span>
+          <span data-day="2"><b>Terça</b><span>09h às 19h30</span></span>
+          <span data-day="3"><b>Quarta</b><span>09h às 19h30</span></span>
+          <span data-day="4"><b>Quinta</b><span>09h às 19h30</span></span>
+          <span data-day="5"><b>Sexta</b><span>09h às 19h30</span></span>
+          <span data-day="6"><b>Sábado</b><span>09h às 20h</span></span>
+          <span data-day="0"><b>Domingo</b><span>09h às 12h</span></span>
+        </div>
+      </div>
+      <div class="board">
+        <h3>Visite ou chame</h3>
+        <a class="contact-row" href="https://www.google.com/maps/search/?api=1&amp;query=LP+Barbearia+Av+Muiraquitã+Santarém+PA" target="_blank" rel="noopener"><span>Av. Muiraquitã<small>Santarém-PA · Como chegar</small></span><span class="go">Ir ›</span></a>
+        <a class="contact-row" href="https://wa.me/5593988140517" target="_blank" rel="noopener"><span>WhatsApp<small>(93) 98814-0517</small></span><span class="go">Chamar ›</span></a>
+        <a class="contact-row" href="https://www.instagram.com/lp_barbearia_" target="_blank" rel="noopener"><span>Instagram<small>@lp_barbearia_</small></span><span class="go">Abrir ›</span></a>
+        <a class="contact-row" href="tel:+5593988140517" style="border-bottom:0"><span>Ligar agora<small>(93) 98814-0517</small></span><span class="go">Ligar ›</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <p><strong style="color:var(--ink)">LP Barbearia</strong> · Av. Muiraquitã · Santarém-PA · Desde 2022</p>
+    <p>Demonstração criada pela <strong>Lume</strong> para apresentação comercial. Serviços, preços e fotos ilustrativas devem ser substituídos pelos dados oficiais do negócio antes da publicação.</p>
+  </footer>
+</main>
+
+<a class="order-bar" id="orderBar" href="#agendar" hidden><span id="orderBarText">Agendar · R$ 0 · 0 min</span><span>Continuar ›</span></a>
+
+<nav class="bottombar" aria-label="Seções do site">
+  <a href="#inicio" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Serviços</a>
+  <a href="#agendar"><span class="count-badge" id="cartBadge">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar</a>
+  <a href="#informacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Info</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var WHATSAPP = "5593988140517";
+  var money = new Intl.NumberFormat("pt-BR", {style:"currency", currency:"BRL"});
+  var pad = function(n){ return (n<10?"0":"") + n; };
+  var fmtMin = function(m){ return m >= 60 ? Math.floor(m/60) + "h" + (m%60 ? pad(m%60) : "") : m + " min"; };
+  var HOURS = {0:[540,720], 1:[540,1170], 2:[540,1170], 3:[540,1170], 4:[540,1170], 5:[540,1170], 6:[540,1200]};
+
+  /* Status aberto/fechado */
+  function updateStatus(){
+    var now = new Date(); var day = now.getDay(); var mins = now.getHours()*60 + now.getMinutes();
+    var h = HOURS[day]; var open = mins>=h[0] && mins<h[1];
+    var chip = document.getElementById("statusChip"); var txt = document.getElementById("statusText");
+    chip.classList.toggle("is-closed", !open);
+    var closeTxt = pad(Math.floor(h[1]/60)) + "h" + (h[1]%60 ? pad(h[1]%60) : "");
+    txt.textContent = open ? "Aberto agora · fecha às " + closeTxt : "Fechado no momento";
+    document.getElementById("todayHours").textContent = pad(Math.floor(h[0]/60)) + "h às " + closeTxt;
+    var row = document.querySelector('#hoursList [data-day="'+day+'"]');
+    if(row){ row.classList.add("today"); var b=row.querySelector("b"); if(b) b.textContent += " · hoje"; }
+  }
+  updateStatus(); setInterval(updateStatus, 60000);
+
+  /* Seleção de serviços (carrossel + tabela sincronizados por nome) */
+  var selected = {};
+  var sumList = document.getElementById("sumList");
+  var sumEmpty = document.getElementById("sumEmpty");
+  var sumTotal = document.getElementById("sumTotal");
+  var checkout = document.getElementById("checkoutBtn");
+  var badge = document.getElementById("cartBadge");
+  var orderBar = document.getElementById("orderBar");
+  var orderBarText = document.getElementById("orderBarText");
+  var agendarVisible = false;
+  function selCount(){ return Object.keys(selected).length; }
+  function selTotal(){ return Object.values(selected).reduce(function(s,i){return s+i.price;},0); }
+  function selDuration(){ return Object.values(selected).reduce(function(s,i){return s+i.duration;},0); }
+  function syncToggles(){
+    document.querySelectorAll("[data-service]").forEach(function(el){
+      var on = !!selected[el.getAttribute("data-service")];
+      el.setAttribute("aria-pressed", String(on));
+      if(el.classList.contains("sel-btn")) el.textContent = on ? "Selecionado ✓" : "Selecionar";
+    });
+  }
+  function updateBar(){
+    var show = selCount()>0 && !agendarVisible;
+    orderBar.hidden = !show;
+    orderBar.classList.toggle("show", show);
+    orderBarText.textContent = "Agendar · " + money.format(selTotal()) + " · " + fmtMin(selDuration());
+  }
+  function renderSummary(){
+    sumList.innerHTML = "";
+    Object.keys(selected).forEach(function(name){
+      var it = selected[name];
+      var line = document.createElement("div"); line.className = "sum-line";
+      line.innerHTML = '<div class="grow"><strong></strong><small></small></div><button type="button" class="remove-btn" aria-label="">×</button>';
+      line.querySelector("strong").textContent = name;
+      line.querySelector("small").textContent = fmtMin(it.duration) + " · " + money.format(it.price);
+      var rm = line.querySelector(".remove-btn");
+      rm.setAttribute("aria-label", "Remover " + name);
+      rm.addEventListener("click", function(){ delete selected[name]; refresh(); });
+      sumList.appendChild(line);
+    });
+    sumEmpty.style.display = selCount() ? "none" : "";
+    sumTotal.textContent = money.format(selTotal()) + " · " + fmtMin(selDuration());
+    badge.textContent = selCount(); badge.classList.toggle("show", selCount()>0);
+    syncToggles(); updateBar(); renderTimes(); updateCheckout();
+  }
+  document.querySelectorAll("[data-service]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var name = el.getAttribute("data-service");
+      if(selected[name]){ delete selected[name]; }
+      else { selected[name] = {price: parseFloat(el.getAttribute("data-price")), duration: parseInt(el.getAttribute("data-duration"),10)}; }
+      refresh();
+    });
+  });
+  function refresh(){ renderSummary(); }
+
+  /* Busca + filtro por categoria (carrossel e tabela) */
+  var currentFilter = "all"; var currentTerm = "";
+  function applyFilter(){
+    var visibleBoard = 0;
+    document.querySelectorAll(".pop-card").forEach(function(card){
+      var okCat = currentFilter==="all" || card.getAttribute("data-cat")===currentFilter;
+      var hay = ((card.getAttribute("data-name")||"") + " " + (card.getAttribute("data-search")||"")).toLowerCase();
+      card.hidden = !(okCat && (!currentTerm || hay.indexOf(currentTerm)!==-1));
+    });
+    document.querySelectorAll(".board-group").forEach(function(group){
+      var anyVisible = false;
+      group.querySelectorAll(".svc-row").forEach(function(row){
+        var okCat = currentFilter==="all" || row.getAttribute("data-cat")===currentFilter;
+        var hay = ((row.getAttribute("data-service")||"") + " " + (row.getAttribute("data-search")||"")).toLowerCase();
+        row.hidden = !(okCat && (!currentTerm || hay.indexOf(currentTerm)!==-1));
+        if(!row.hidden){ anyVisible = true; visibleBoard++; }
+      });
+      group.hidden = !anyVisible;
+    });
+    document.getElementById("svcEmptyHint").hidden = visibleBoard>0;
+  }
+  document.getElementById("svcFilters").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-filter]"); if(!btn) return;
+    currentFilter = btn.getAttribute("data-filter");
+    this.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b===btn)); });
+    applyFilter();
+  });
+  document.getElementById("svcSearch").addEventListener("input", function(){
+    currentTerm = this.value.trim().toLowerCase(); applyFilter();
+  });
+
+  /* Profissional */
+  var proMode = "primeiro";
+  document.getElementById("proGroup").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-pro]"); if(!btn) return;
+    proMode = btn.getAttribute("data-pro");
+    this.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b===btn)); });
+    document.getElementById("proPrefWrap").hidden = proMode!=="preferencia";
+    updateCheckout();
+  });
+  document.getElementById("proPref").addEventListener("input", updateCheckout);
+
+  /* Datas (próximos 7 dias) */
+  var dateByIso = {}; var selectedDate = null; var selectedTime = null;
+  function isoOf(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function buildDates(){
+    var wrap = document.getElementById("dateChips"); wrap.innerHTML = "";
+    var today = new Date(); today.setHours(0,0,0,0);
+    for(var i=0;i<7;i++){
+      var d = new Date(today); d.setDate(today.getDate()+i);
+      var iso = isoOf(d); dateByIso[iso] = d;
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "chip-btn"; btn.setAttribute("aria-pressed","false"); btn.dataset.iso = iso;
+      var wk = d.toLocaleDateString("pt-BR", {weekday:"short"}).replace(".","");
+      btn.innerHTML = "<span></span><small></small>";
+      btn.querySelector("span").textContent = i===0 ? "Hoje" : (i===1 ? "Amanhã" : wk);
+      btn.querySelector("small").textContent = pad(d.getDate()) + "/" + pad(d.getMonth()+1);
+      (function(iso2){ btn.addEventListener("click", function(){
+        selectedDate = iso2; selectedTime = null;
+        wrap.querySelectorAll(".chip-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.iso===iso2)); });
+        renderTimes(); updateCheckout();
+      }); })(iso);
+      wrap.appendChild(btn);
+    }
+  }
+
+  /* Horários do dia escolhido */
+  function renderTimes(){
+    var box = document.getElementById("timeChips");
+    if(!selectedDate){ box.innerHTML = '<p class="hint">Escolha um dia para ver os horários.</p>'; return; }
+    var d = dateByIso[selectedDate]; var h = HOURS[d.getDay()];
+    var dur = selDuration() || 30;
+    var now = new Date(); var isToday = isoOf(now) === selectedDate;
+    var nowMin = now.getHours()*60 + now.getMinutes();
+    var slots = [];
+    for(var t=h[0]; t+dur<=h[1]; t+=30){ if(!(isToday && t<=nowMin)) slots.push(t); }
+    if(selectedTime && slots.indexOf(selectedTime)===-1) selectedTime = null;
+    if(!slots.length){ box.innerHTML = '<p class="hint">Sem horários para essa duração nesta data. Escolha outro dia.</p>'; updateCheckout(); return; }
+    var groups = [["Manhã",720],["Tarde",1080],["Noite",1440]];
+    var remaining = slots.slice(); var html = "";
+    groups.forEach(function(g){
+      var inG = remaining.filter(function(t){ return t < g[1]; });
+      remaining = remaining.filter(function(t){ return t >= g[1]; });
+      if(!inG.length) return;
+      html += '<div class="slot-group"><h4>' + g[0] + '</h4><div class="chips">';
+      inG.forEach(function(t){
+        html += '<button type="button" class="chip-btn" data-time="' + t + '" aria-pressed="' + (selectedTime===t) + '">' + pad(Math.floor(t/60)) + ":" + pad(t%60) + "</button>";
+      });
+      html += "</div></div>";
+    });
+    box.innerHTML = html;
+    box.querySelectorAll("[data-time]").forEach(function(b){
+      b.addEventListener("click", function(){
+        selectedTime = parseInt(b.getAttribute("data-time"),10);
+        box.querySelectorAll("[data-time]").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+        updateCheckout();
+      });
+    });
+    updateCheckout();
+  }
+
+  /* Campos + checkout */
+  var nameInput = document.getElementById("custName");
+  var phoneInput = document.getElementById("custPhone");
+  var noteInput = document.getElementById("custNote");
+  function updateCheckout(){
+    var enabled = selCount()>0 && !!selectedDate && selectedTime!==null;
+    checkout.style.opacity = enabled ? "" : ".45";
+    checkout.style.pointerEvents = enabled ? "" : "none";
+    checkout.setAttribute("aria-disabled", String(!enabled));
+    if(!enabled){ checkout.removeAttribute("href"); return; }
+    var d = dateByIso[selectedDate];
+    var dateTxt = d.toLocaleDateString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit"}).replace(/\.$/,"") + " às " + pad(Math.floor(selectedTime/60)) + ":" + pad(selectedTime%60);
+    var lines = ["Olá! Quero agendar na LP Barbearia:"];
+    Object.keys(selected).forEach(function(n){ var it=selected[n]; lines.push("• " + n + " (" + fmtMin(it.duration) + ") — " + money.format(it.price)); });
+    lines.push("Duração estimada: " + fmtMin(selDuration()));
+    lines.push("Data/hora preferida: " + dateTxt);
+    var pref = document.getElementById("proPref").value.trim();
+    lines.push("Profissional: " + (proMode==="preferencia" && pref ? pref : "Primeiro disponível"));
+    lines.push("Total estimado: " + money.format(selTotal()));
+    var nm = nameInput.value.trim(); if(nm) lines.push("Nome: " + nm);
+    var ph = phoneInput.value.trim(); if(ph) lines.push("Telefone: " + ph);
+    var note = noteInput.value.trim(); if(note) lines.push("Observações: " + note);
+    checkout.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  nameInput.addEventListener("input", updateCheckout);
+  phoneInput.addEventListener("input", updateCheckout);
+  noteInput.addEventListener("input", updateCheckout);
+
+  /* Tab ativa + barra some na seção de agendamento */
+  var tabs = document.querySelectorAll(".bottombar a");
+  ["inicio","servicos","agendar","informacoes"].forEach(function(id){
+    var el = document.getElementById(id); if(!el) return;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          tabs.forEach(function(t){ t.toggleAttribute("aria-current", t.getAttribute("href")==="#"+id); });
+        }
+        if(id==="agendar"){ agendarVisible = en.isIntersecting; updateBar(); }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"}).observe(el);
+  });
+
+  buildDates();
+  renderSummary();
+})();
+</script>
+<script>
+/* Camada 3D experimental (v3d): parallax + tilt leve + brasas. Sem efeito com reduced-motion. */
+(function(){
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && location.search.indexOf("motion=1") === -1) return;
+  var hero = document.querySelector(".hero");
+  var archWrap = document.querySelector(".arch-wrap");
+  var archImg = document.querySelector(".arch img");
+  if(!hero || !archWrap || !archImg) return;
+
+  var px = 0, py = 0, scrollYp = 0, rafId = null;
+  function applyImg(){
+    archImg.style.transform = "translate3d(" + (px*-14) + "px," + (py*-10 + scrollYp) + "px,0) scale(1.08)";
+  }
+  function requestApply(){
+    if(rafId) return;
+    rafId = requestAnimationFrame(function(){ rafId = null; applyImg(); });
+  }
+
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+  if(finePointer){
+    hero.addEventListener("pointermove", function(e){
+      var r = hero.getBoundingClientRect();
+      var mx = (e.clientX - r.left) / r.width - .5;
+      var my = (e.clientY - r.top) / r.height - .5;
+      px = mx; py = my;
+      archWrap.style.setProperty("--ry", (mx*7).toFixed(2) + "deg");
+      archWrap.style.setProperty("--rx", (-my*6).toFixed(2) + "deg");
+      requestApply();
+    });
+    hero.addEventListener("pointerleave", function(){
+      px = 0; py = 0;
+      archWrap.style.setProperty("--rx", "0deg");
+      archWrap.style.setProperty("--ry", "0deg");
+      requestApply();
+    });
+    document.querySelectorAll(".pop-card").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var mx = (e.clientX - r.left) / r.width - .5;
+        var my = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "rotateX(" + (-my*7).toFixed(2) + "deg) rotateY(" + (mx*7).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  function onScroll(){
+    var r = hero.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var p = (r.top + r.height/2 - vh/2) / vh;
+    scrollYp = Math.max(-18, Math.min(18, p*18));
+    requestApply();
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Brasas em canvas (2D, leve) */
+  var canvas = document.getElementById("embers");
+  if(canvas && canvas.getContext){
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, parts = [], visible = true;
+    function seed(){
+      var n = window.innerWidth < 640 ? 16 : 38;
+      parts = [];
+      for(var i=0;i<n;i++){
+        parts.push({
+          x: Math.random()*W, y: Math.random()*H,
+          r: .8 + Math.random()*1.7, s: .25 + Math.random()*.6,
+          ph: Math.random()*6.28,
+          c: Math.random() < .5 ? "255,122,26" : "255,206,0"
+        });
+      }
+    }
+    function resize(){
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = r.width; H = r.height;
+      canvas.width = Math.max(1, Math.round(W*dpr));
+      canvas.height = Math.max(1, Math.round(H*dpr));
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      seed();
+    }
+    function tick(t){
+      if(visible && !document.hidden){
+        ctx.clearRect(0,0,W,H);
+        for(var i=0;i<parts.length;i++){
+          var p = parts[i];
+          p.y -= p.s;
+          p.x += Math.sin(t/700 + p.ph) * .25;
+          if(p.y < -6){ p.y = H + 6; p.x = Math.random()*W; }
+          if(p.x < -6) p.x = W + 6; else if(p.x > W + 6) p.x = -6;
+          var a = .35 + .3 * (0.5 + 0.5*Math.sin(t/300 + p.ph));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, 6.283);
+          ctx.fillStyle = "rgba(" + p.c + "," + a.toFixed(3) + ")";
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ visible = en.isIntersecting; });
+    }).observe(hero);
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+<script>
+/* Extras dinâmicos da versão de teste: reveal 3D, spotlight, magnético e progresso de leitura. */
+(function(){
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && location.search.indexOf("motion=1") === -1) return;
+  document.documentElement.classList.add("anim");
+
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); revealIO.unobserve(en.target); }
+    });
+  }, {threshold:.1, rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".section, .pop-card").forEach(function(el){
+    el.setAttribute("data-reveal", "");
+    revealIO.observe(el);
+  });
+
+  var hero = document.querySelector(".hero");
+  var spot = document.querySelector(".spotlight");
+  if(hero && spot && window.matchMedia("(pointer: fine)").matches){
+    hero.addEventListener("pointermove", function(e){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--spotx", (((e.clientX-r.left)/r.width)*100).toFixed(1) + "%");
+      hero.style.setProperty("--spoty", (((e.clientY-r.top)/r.height)*100).toFixed(1) + "%");
+      hero.style.setProperty("--spot-o", "1");
+    });
+    hero.addEventListener("pointerleave", function(){ hero.style.setProperty("--spot-o", "0"); });
+  }
+
+  var cta = document.querySelector(".hero .btn--yellow");
+  if(cta && window.matchMedia("(pointer: fine)").matches){
+    cta.classList.add("magnetic");
+    cta.addEventListener("pointermove", function(e){
+      var r = cta.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width/2)) * .22;
+      var dy = (e.clientY - (r.top + r.height/2)) * .22;
+      dx = Math.max(-10, Math.min(10, dx)); dy = Math.max(-8, Math.min(8, dy));
+      cta.style.setProperty("--magx", dx.toFixed(1) + "px");
+      cta.style.setProperty("--magy", dy.toFixed(1) + "px");
+    });
+    cta.addEventListener("pointerleave", function(){
+      cta.style.setProperty("--magx", "0px"); cta.style.setProperty("--magy", "0px");
+    });
+  }
+
+  var prog = document.getElementById("scrollProgress");
+  function onProgress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if(prog) prog.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", onProgress, {passive:true});
+  onProgress();
+})();
+</script>
+</body>
+</html>
