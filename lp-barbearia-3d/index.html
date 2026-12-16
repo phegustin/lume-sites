@@ -328,7 +328,6 @@
         <div class="hero-actions">
           <a class="btn btn--yellow" href="#servicos">Ver serviços e preços</a>
           <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=LP+Barbearia+Av+Muiraquitã+Santarém+PA" target="_blank" rel="noopener">Como chegar</a>
-          <button class="btn btn--ghost" id="motionToggle" type="button" aria-pressed="true" style="flex:1 1 100%">Movimento 3D: Ligado</button>
         </div>
         <div class="hero-meta">
           <span><strong>Hoje</strong> <span id="todayHours">09h às 19h30</span></span>
@@ -339,7 +338,6 @@
       <div class="arch-wrap">
         <div class="arch">
           <img src="storefront.jpg" alt="Fachada da LP Barbearia em preto e amarelo, com a logo na placa" fetchpriority="high">
-          <canvas id="embers" aria-hidden="true"></canvas>
           <span class="status-chip" style="left:14px;top:14px;bottom:auto;background:var(--yellow);color:#141310">TESTE 3D</span>
           <div class="rating-badge">5,0<small>133 avaliações</small></div>
           <span class="status-chip" id="statusChip"><span class="dot" aria-hidden="true"></span><span id="statusText">Verificando horário…</span></span>
@@ -349,8 +347,6 @@
   </section>
 
   <div class="stripe" aria-hidden="true"></div>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>CORTE · BARBA · ESTILO · DESDE 2022 · CORTE · BARBA · ESTILO · DESDE 2022 ·&nbsp;</span><span>CORTE · BARBA · ESTILO · DESDE 2022 · CORTE · BARBA · ESTILO · DESDE 2022 ·&nbsp;</span></div></div>
-
   <section class="section" id="galeria" aria-labelledby="galeria-titulo">
     <div class="section-head"><h2 id="galeria-titulo"><span class="num">01</span>Direto da cadeira</h2><p>Um gostinho do que sai daqui.</p></div>
     <div class="gallery">
@@ -745,7 +741,7 @@
 
   var px = 0, py = 0, scrollYp = 0, rafId = null;
   function applyImg(){
-    archImg.style.transform = motionOff() ? "scale(1.12)" : "translate3d(" + (px*-22) + "px," + (py*-16 + scrollYp) + "px,0) scale(1.12)";
+    archImg.style.transform = "scale(1.12)";
   }
   function requestApply(){
     if(rafId) return;
@@ -786,7 +782,7 @@
     var r = hero.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var p = (r.top + r.height/2 - vh/2) / vh;
-    scrollYp = motionOff() ? 0 : Math.max(-34, Math.min(34, p*34));
+    scrollYp = 0;
     requestApply();
   }
   window.addEventListener("scroll", onScroll, {passive:true});
