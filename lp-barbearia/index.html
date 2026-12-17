@@ -4,19 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="LP Barbearia em Santarém-PA. Cabelo e barba no capricho — escolha o serviço, o dia e o horário preferido e confirme pelo WhatsApp.">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://phegustin.github.io/lume-sites/lp-barbearia/">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://maps.google.com">
 <link rel="icon" href="logo-badge.jpg" type="image/jpeg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="LP Barbearia — Santarém-PA">
 <meta property="og:description" content="Cabelo e barba no capricho. Agende pelo site e confirme pelo WhatsApp.">
 <meta property="og:url" content="https://phegustin.github.io/lume-sites/lp-barbearia/">
+<meta property="og:site_name" content="LP Barbearia">
 <meta property="og:image" content="https://phegustin.github.io/lume-sites/lp-barbearia/storefront.jpg">
+<meta property="og:image:width" content="1040">
+<meta property="og:image:height" content="1040">
+<meta property="og:image:alt" content="Fachada da LP Barbearia em preto e amarelo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LP Barbearia — Santarém-PA">
 <meta name="twitter:description" content="Cabelo e barba no capricho. Agende pelo site e confirme pelo WhatsApp.">
 <meta name="twitter:image" content="https://phegustin.github.io/lume-sites/lp-barbearia/storefront.jpg">
+<meta name="twitter:image:alt" content="Fachada da LP Barbearia em preto e amarelo">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +47,8 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "12:00" }
   ],
   "sameAs": ["https://www.instagram.com/lp_barbearia_"],
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "133" }
+  "image": "https://phegustin.github.io/lume-sites/lp-barbearia/storefront.jpg",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=LP+Barbearia+Av+Muiraquit%C3%A3+Santar%C3%A9m+PA"
 }
 </script>
 <title>LP Barbearia — Santarém-PA</title>
@@ -49,7 +58,7 @@
   :root{
     color-scheme:light dark;
     --bg:#f4efe3; --cell:#fffdf4; --ink:#141310; --muted:rgba(20,19,16,.66);
-    --line:rgba(20,19,16,.22); --fill:rgba(20,19,16,.08);
+    --line:rgba(20,19,16,.22); --control-line:rgba(20,19,16,.55); --fill:rgba(20,19,16,.08);
     --yellow:#ffce00; --yellow-deep:#7a5c00; --accent:#8a6100;
     --photo-shade:rgba(10,10,10,.55);
     --serif:ui-serif,"New York",Georgia,"Times New Roman",serif;
@@ -58,22 +67,25 @@
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       --bg:#0b0b0b; --cell:#161614; --ink:#f5f2e9; --muted:rgba(245,242,233,.66);
-      --line:rgba(245,242,233,.22); --fill:rgba(245,242,233,.10);
+      --line:rgba(245,242,233,.22); --control-line:rgba(245,242,233,.45); --fill:rgba(245,242,233,.10);
       --yellow:#ffce00; --yellow-deep:#ffce00; --accent:#ffce00;
       --photo-shade:rgba(0,0,0,.55);
     }
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
   input,textarea,select{-webkit-user-select:text;user-select:text}
   img{display:block;max-width:100%}
   a{color:var(--yellow-deep)}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .skip-link{position:absolute;left:12px;top:-64px;z-index:100;background:var(--yellow);color:#111;font-weight:800;padding:12px 16px;border-radius:10px;text-decoration:none;transition:top .2s ease}
+  .skip-link:focus{top:10px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   ::selection{background:var(--yellow);color:#111}
   h1,h2,h3{font-family:var(--serif);text-wrap:balance}
   p{text-wrap:pretty}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 18px calc(env(safe-area-inset-bottom) + 104px)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 18px calc(env(safe-area-inset-bottom) + 132px)}
   .stripe{height:14px;background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,#111 14px 28px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
   /* Topo */
@@ -83,7 +95,7 @@
   .wordmark small{display:block;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
   .topbar nav{display:none;gap:22px;margin-left:auto}
   .topbar nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 2px;border-bottom:3px solid transparent}
-  .topbar nav a:hover{border-bottom-color:var(--yellow)}
+  .topbar nav a:hover,.topbar nav a[aria-current="true"]{border-bottom-color:var(--yellow)}
   .demo-pill{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--yellow-deep);border:1.5px solid var(--yellow);border-radius:999px;padding:5px 10px;white-space:nowrap}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;font:700 15px/1 var(--sans);cursor:pointer;text-decoration:none;text-transform:uppercase;letter-spacing:.05em;transition:transform .2s ease-out,background-color .2s ease,box-shadow .2s ease,filter .2s ease,opacity .2s}
   .btn:active{transform:scale(.97)}
@@ -92,16 +104,16 @@
   .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
   .btn--ghost:hover{background:var(--fill)}
   .btn--block{width:100%}
-  .btn[disabled],.btn.disabled{opacity:.4;pointer-events:none}
+  .btn.is-disabled{opacity:.45;pointer-events:none}
+  #checkoutBtn{margin-top:16px}
 
   /* Hero */
   .hero{position:relative;overflow:hidden;padding:32px 0 34px}
   .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.6px);background-size:22px 22px;opacity:.45;pointer-events:none}
-  .hero-grid{z-index:1}
-  .hero-grid{position:relative;display:grid;gap:26px;align-items:center}
+  .hero-grid{position:relative;z-index:1;display:grid;gap:26px;align-items:center}
   .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow-deep);margin:0 0 10px}
   .eyebrow::before{content:"";width:34px;height:3px;background:var(--yellow)}
-  h1{font-size:clamp(38px,8.5vw,68px);line-height:.98;letter-spacing:-.01em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+  h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:.98;letter-spacing:-.01em;margin:0 0 14px;font-weight:800;text-wrap:balance}
   h1 em{color:var(--yellow-deep);font-style:italic;background:linear-gradient(transparent 62%,rgba(255,206,0,.45) 62%)}
   @media (prefers-color-scheme:dark){ h1 em{color:var(--yellow);background:linear-gradient(transparent 62%,rgba(255,206,0,.28) 62%)} }
   .lede{font-size:17px;line-height:1.55;color:var(--muted);max-width:34rem;margin:0 0 22px;text-wrap:pretty}
@@ -139,11 +151,18 @@
   .polaroid:nth-child(1){transform:rotate(-2deg)}
   .polaroid:nth-child(2){transform:rotate(1.5deg)}
   .polaroid:nth-child(3){transform:rotate(-1deg)}
-  @media (prefers-reduced-motion:reduce){ .polaroid{transform:none} }
+  @media (max-width:480px){
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery figure:nth-child(3){grid-column:1/-1}
+    .gallery figure:nth-child(3) img{aspect-ratio:16/9}
+  }
 
   /* Mais pedidos: carrossel horizontal */
-  .pop-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .pop-track::-webkit-scrollbar{display:none}
+  .pop-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--control-line) transparent}
+  .pop-track[hidden]{display:none}
+  .pop-track::-webkit-scrollbar{height:6px}
+  .pop-track::-webkit-scrollbar-thumb{background:var(--control-line);border-radius:999px}
+  .pop-track::-webkit-scrollbar-track{background:transparent}
   .pop-card{scroll-snap-align:start;background:var(--cell);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
   .pop-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.14);border-color:var(--ink)}
   .pop-card[hidden]{display:none}
@@ -162,7 +181,7 @@
   .sel-btn:active{transform:scale(.98)}
 
   /* Tabela de preços */
-  .field{width:100%;min-height:52px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--cell);color:var(--ink);font:400 16px/1.2 var(--sans);transition:border-color .2s ease,box-shadow .2s ease}
+  .field{width:100%;min-height:52px;padding:0 14px;border-radius:10px;border:1.5px solid var(--control-line);background:var(--cell);color:var(--ink);font:400 16px/1.2 var(--sans);transition:border-color .2s ease,box-shadow .2s ease}
   .field::placeholder{color:var(--muted)}
   .field:hover{border-color:var(--ink)}
   .field:focus{outline:3px solid var(--accent);outline-offset:1px}
@@ -174,14 +193,15 @@
   .board-group > h3{font-size:13px;font-family:var(--sans);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow-deep);margin:0 2px 6px}
   @media (prefers-color-scheme:dark){ .board-group > h3{color:var(--yellow)} }
   .board-group[hidden]{display:none}
-  .svc-row{width:100%;display:flex;align-items:baseline;gap:10px;min-height:56px;padding:12px 12px;background:transparent;border:0;border-left:5px solid transparent;border-bottom:1px solid var(--line);color:var(--ink);font:400 16px/1.3 var(--sans);text-align:left;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,padding-left .2s ease}
+  .svc-row{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 12px;background:transparent;border:0;border-left:5px solid transparent;border-bottom:1px solid var(--line);color:var(--ink);font:400 16px/1.3 var(--sans);text-align:left;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+  .svc-row .nm{min-width:0}
   .svc-row:hover{background:var(--fill)}
   .svc-row[hidden]{display:none}
   .svc-row .nm{font-weight:700}
   .svc-row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
   .svc-row .dt{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
   .svc-row .pr{font-family:var(--serif);font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .svc-row[aria-pressed="true"]{background:var(--fill);border-left-color:var(--yellow);padding-left:16px}
+  .svc-row[aria-pressed="true"]{background:var(--fill);border-left-color:var(--yellow)}
   .svc-row[aria-pressed="true"] .pr{color:var(--yellow-deep)}
   .svc-row[aria-pressed="true"] .nm::after{content:"✓";display:inline-block;margin-left:8px;color:var(--yellow-deep);font-weight:800}
   @media (prefers-color-scheme:dark){ .svc-row[aria-pressed="true"] .pr,.svc-row[aria-pressed="true"] .nm::after{color:var(--yellow)} }
@@ -202,26 +222,26 @@
   .sum-line .grow{flex:1;min-width:0}
   .sum-line strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sum-line small{color:var(--muted)}
-  .remove-btn{width:44px;height:44px;flex:none;border:1.5px solid var(--line);border-radius:50%;background:transparent;color:var(--yellow-deep);font-size:18px;font-weight:800;cursor:pointer}
+  .remove-btn{width:44px;height:44px;flex:none;border:1.5px solid var(--control-line);border-radius:50%;background:transparent;color:var(--yellow-deep);font-size:18px;font-weight:800;cursor:pointer}
   @media (prefers-color-scheme:dark){ .remove-btn{color:var(--yellow)} }
   .empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted)}
-  .total-row{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 4px;font-weight:700;border-top:2px solid var(--ink);padding-top:12px}
+  .total-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:12px 2px 4px;font-weight:700;border-top:2px solid var(--ink);padding-top:12px}
   .total-row output{font-family:var(--serif);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
   .flabel{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
   .seg2{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
   .seg2 button{min-height:50px;padding:0 10px;background:transparent;border:0;color:var(--ink);font:700 14px/1.2 var(--sans);cursor:pointer;transition:background-color .2s ease,color .2s ease}
   .seg2 button:hover{background:var(--fill)}
-  .seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
-  @media (prefers-color-scheme:dark){ .seg2 button[aria-pressed="true"]{background:var(--yellow);color:#111} }
+  .seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--yellow);box-shadow:inset 0 0 0 2px var(--yellow)}
+  @media (prefers-color-scheme:dark){ .seg2 button[aria-pressed="true"]{background:var(--yellow);color:#111;box-shadow:inset 0 0 0 2px #111} }
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip-btn{min-height:50px;min-width:66px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 15px/1.2 var(--sans);cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:border-color .2s ease,background-color .2s ease,transform .15s ease}
+  .chip-btn{min-height:50px;min-width:66px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--control-line);background:transparent;color:var(--ink);font:700 15px/1.2 var(--sans);cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:border-color .2s ease,background-color .2s ease,transform .15s ease}
   .chip-btn:hover{border-color:var(--ink)}
   .chip-btn small{font-size:11px;font-weight:600;color:var(--muted)}
-  .chip-btn[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#111}
+  .chip-btn[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#111;box-shadow:inset 0 0 0 2px rgba(17,17,17,.45)}
   .chip-btn[aria-pressed="true"] small{color:rgba(17,17,17,.7)}
   .chip-btn:active{transform:scale(.97)}
   .slot-group{margin-top:12px}
-  .slot-group h4{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .slot-group h3{margin:0 0 8px;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   textarea.field{padding-top:12px;min-height:64px;resize:vertical}
   .perf{border-top:2px dashed var(--line);margin-top:18px;padding-top:4px}
 
@@ -238,9 +258,12 @@
   .info-grid{display:grid;gap:14px;margin-top:14px}
   .board{background:var(--cell);border:1.5px solid var(--ink);border-radius:16px;padding:16px}
   .board h3{margin:0 0 10px;font-size:13px;font-family:var(--sans);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-  .hours{display:grid;gap:4px;font-size:15px}
-  .hours span{display:flex;justify-content:space-between;gap:16px;padding:6px 2px;border-bottom:1px dotted var(--line)}
+  .hours{display:grid;gap:4px;font-size:15px;margin:0}
+  .hours .hrow{display:flex;justify-content:space-between;gap:16px;padding:6px 2px;border-bottom:1px dotted var(--line)}
+  .hours dt{font-weight:600}
+  .hours dd{margin:0}
   .hours .today{color:var(--yellow-deep);font-weight:800}
+  .hours .today dt::after{content:" · hoje"}
   @media (prefers-color-scheme:dark){ .hours .today{color:var(--yellow)} }
   .contact-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 2px;border-bottom:1px dotted var(--line);color:var(--ink);text-decoration:none;font-weight:600}
   .contact-row small{display:block;color:var(--muted);font-weight:500}
@@ -263,22 +286,32 @@
 
   @media (max-width:640px){
     .wrap{padding-inline:14px}
-    .topbar{padding-inline:12px}
+    .topbar{padding-inline:14px}
     .wordmark small{display:none}
     .demo-pill{display:none}
     .arch{height:330px}
     .hero{padding:26px 0 28px}
+    .order-bar{font-size:14px}
+    .order-bar #orderBarText{overflow:hidden;text-overflow:ellipsis}
+  }
+  @media (max-width:420px){
+    .svc-row .dots{display:none}
+    .total-row output{font-size:20px}
+  }
+  @media (max-width:359px){
+    .wordmark{display:none}
+  }
+  @media (max-width:640px){
   }
   @media (min-width:900px){
     .topbar nav{display:flex}
     .demo-pill{margin-left:0}
-    .topbar{padding-inline:max(28px, calc((100vw - 1240px) / 2 + 28px))}
+    .topbar{padding-inline:max(28px, calc((100% - 1240px) / 2 + 28px))}
     .wrap{max-width:1240px;padding-inline:28px;padding-bottom:48px}
     .bottombar{display:none}
     .order-bar{left:auto;right:22px;bottom:22px;width:auto;border:2px solid #111;border-radius:12px;padding:0 22px}
     .hero{padding:36px 0 40px}
     .hero-grid{grid-template-columns:1.08fr .92fr;gap:56px}
-    h1{font-size:clamp(2.7rem,4.3vw,4rem)}
     .arch{height:clamp(460px,54vh,580px)}
     .ticket{max-width:880px;margin-inline:auto}
     .review-panel{max-width:880px;margin-inline:auto}
@@ -286,30 +319,38 @@
     .pop-track{grid-auto-columns:300px}
   }
   @media (min-width:1500px){
-    .topbar{padding-inline:max(28px, calc((100vw - 1440px) / 2 + 28px))}
+    .topbar{padding-inline:max(28px, calc((100% - 1440px) / 2 + 28px))}
     .wrap{max-width:1440px}
     .hero-grid{gap:72px}
-    h1{font-size:clamp(3.2rem,3.6vw,4.6rem)}
     .arch{height:600px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     html{scroll-behavior:auto}
-    .polaroid{transform:none}
+    .polaroid,.polaroid:nth-child(n){transform:none}
+    .polaroid:hover,.pop-card:hover,.pop-card:hover img{transform:none}
+    .status-chip .dot{animation:none}
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#inicio">Pular para o conteúdo</a>
 
 <header class="topbar">
-  <img class="brand-logo" src="logo-badge.jpg" alt="Logo LP Barbearia" width="46" height="46">
+  <img class="brand-logo" src="logo-badge.jpg" alt="" width="46" height="46">
   <div class="wordmark">LP BARBEARIA<small>DESDE 2022 · SANTARÉM-PA</small></div>
-  <nav aria-label="Seções do site">
-    <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#informacoes">Informações</a>
+  <nav aria-label="Navegação principal">
+    <a href="#inicio" aria-current="true">Início</a><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#informacoes">Informações</a>
   </nav>
   <span class="demo-pill">DEMONSTRAÇÃO LUME</span>
-  <a class="btn btn--yellow" href="#servicos" style="min-height:46px">Agendar</a>
+  <a class="btn btn--yellow" href="#agendar" style="min-height:46px">Agendar</a>
 </header>
+
+<noscript>
+  <div class="wrap" style="padding-top:12px">
+    <p class="hint">O agendamento pelo site precisa de JavaScript. Fale direto no WhatsApp: <a href="https://wa.me/5593988140517" target="_blank" rel="noopener">(93) 98814-0517</a> · Seg–Sex 9h–19h30, Sáb 9h–20h, Dom 9h–12h.</p>
+  </div>
+</noscript>
 
 <main class="wrap" id="inicio">
   <section class="hero" aria-labelledby="titulo">
@@ -332,7 +373,7 @@
         <div class="arch">
           <img src="storefront.jpg" alt="Fachada da LP Barbearia em preto e amarelo, com a logo na placa" fetchpriority="high">
           <div class="rating-badge">5,0<small>133 avaliações</small></div>
-          <span class="status-chip" id="statusChip"><span class="dot" aria-hidden="true"></span><span id="statusText">Verificando horário…</span></span>
+          <span class="status-chip" id="statusChip" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="statusText">Verificando horário…</span></span>
         </div>
       </div>
     </div>
@@ -352,29 +393,29 @@
   <section class="section" id="servicos" aria-labelledby="servicos-titulo">
     <div class="section-head"><h2 id="servicos-titulo"><span class="num">02</span>Serviços &amp; preços</h2><p>Os mais procurados primeiro. Toque em Selecionar para montar seu horário. · <a href="#avaliacoes">★ 5,0 no Google</a></p></div>
 
-    <div class="pop-track" id="popTrack" aria-label="Serviços mais procurados">
+    <div class="pop-track" id="popTrack" role="region" aria-label="Serviços mais procurados">
       <article class="pop-card" data-cat="corte" data-name="Fade / navalhado" data-search="fade navalhado degradê disfarçado">
         <img loading="lazy" src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=800&q=80" alt="Barbeiro fazendo fade com máquina">
         <div class="pop-body"><h3>Fade / navalhado</h3><p>Degradê disfarçado no capricho, desenhado pro seu formato de rosto.</p>
-          <div class="pop-meta"><span class="price">R$ 50</span><span class="dur">45 min</span></div>
+          <div class="pop-meta"><span class="price">R$ 50,00</span><span class="dur">45 min</span></div>
           <button class="sel-btn" type="button" data-service="Fade / navalhado" data-price="50" data-duration="45" aria-pressed="false">Selecionar</button></div>
       </article>
       <article class="pop-card" data-cat="barba" data-name="Combo corte + barba" data-search="combo corte barba completo pacote">
         <img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Ambiente completo da barbearia">
         <div class="pop-body"><h3>Combo corte + barba</h3><p>O ritual completo: corte, barba desenhada e finalização com lavagem.</p>
-          <div class="pop-meta"><span class="price">R$ 75</span><span class="dur">70 min</span></div>
+          <div class="pop-meta"><span class="price">R$ 75,00</span><span class="dur">70 min</span></div>
           <button class="sel-btn" type="button" data-service="Combo corte + barba" data-price="75" data-duration="70" aria-pressed="false">Selecionar</button></div>
       </article>
       <article class="pop-card" data-cat="corte" data-name="Corte social + acabamento" data-search="corte social acabamento tesoura maquina">
         <img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Corte social sendo feito na barbearia">
         <div class="pop-body"><h3>Corte social + acabamento</h3><p>O clássico bem feito, com acabamento na navalha e lavagem final.</p>
-          <div class="pop-meta"><span class="price">R$ 45</span><span class="dur">40 min</span></div>
+          <div class="pop-meta"><span class="price">R$ 45,00</span><span class="dur">40 min</span></div>
           <button class="sel-btn" type="button" data-service="Corte social + acabamento" data-price="45" data-duration="40" aria-pressed="false">Selecionar</button></div>
       </article>
     </div>
 
     <label class="flabel" for="svcSearch">Buscar um serviço</label>
-    <input class="field" id="svcSearch" type="search" placeholder="Ex.: fade, barba, sobrancelha…" aria-label="Buscar serviço">
+    <input class="field" id="svcSearch" type="search" placeholder="Ex.: fade, barba, sobrancelha…">
     <div class="tabs" role="group" aria-label="Filtrar serviços" id="svcFilters">
       <button type="button" data-filter="all" aria-pressed="true">Todos</button>
       <button type="button" data-filter="corte" aria-pressed="false">Corte</button>
@@ -385,24 +426,25 @@
     <div id="board">
       <div class="board-group" data-group="corte">
         <h3>Corte</h3>
-        <button type="button" class="svc-row" data-service="Corte social + acabamento" data-price="45" data-duration="40" data-cat="corte" data-search="corte social acabamento tesoura maquina" aria-pressed="false"><span class="nm">Corte social + acabamento</span><span class="dots"></span><span class="dt">40 min</span><span class="pr">R$ 45</span></button>
-        <button type="button" class="svc-row" data-service="Fade / navalhado" data-price="50" data-duration="45" data-cat="corte" data-search="fade navalhado degradê disfarçado" aria-pressed="false"><span class="nm">Fade / navalhado</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 50</span></button>
-        <button type="button" class="svc-row" data-service="Corte na tesoura" data-price="50" data-duration="45" data-cat="corte" data-search="tesoura social clássico" aria-pressed="false"><span class="nm">Corte na tesoura</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 50</span></button>
-        <button type="button" class="svc-row" data-service="Corte kids" data-price="35" data-duration="30" data-cat="corte" data-search="kids infantil criança" aria-pressed="false"><span class="nm">Corte kids</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 35</span></button>
+        <button type="button" class="svc-row" data-service="Corte social + acabamento" data-price="45" data-duration="40" data-cat="corte" data-search="corte social acabamento tesoura maquina" aria-pressed="false"><span class="nm">Corte social + acabamento</span><span class="dots"></span><span class="dt">40 min</span><span class="pr">R$ 45,00</span></button>
+        <button type="button" class="svc-row" data-service="Fade / navalhado" data-price="50" data-duration="45" data-cat="corte" data-search="fade navalhado degradê disfarçado" aria-pressed="false"><span class="nm">Fade / navalhado</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 50,00</span></button>
+        <button type="button" class="svc-row" data-service="Corte na tesoura" data-price="50" data-duration="45" data-cat="corte" data-search="tesoura social clássico" aria-pressed="false"><span class="nm">Corte na tesoura</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 50,00</span></button>
+        <button type="button" class="svc-row" data-service="Corte kids" data-price="35" data-duration="30" data-cat="corte" data-search="kids infantil criança" aria-pressed="false"><span class="nm">Corte kids</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 35,00</span></button>
       </div>
       <div class="board-group" data-group="barba">
         <h3>Barba</h3>
-        <button type="button" class="svc-row" data-service="Combo corte + barba" data-price="75" data-duration="70" data-cat="barba" data-search="combo corte barba completo pacote" aria-pressed="false"><span class="nm">Combo corte + barba</span><span class="dots"></span><span class="dt">70 min</span><span class="pr">R$ 75</span></button>
-        <button type="button" class="svc-row" data-service="Barba desenhada" data-price="40" data-duration="30" data-cat="barba" data-search="barba desenho navalha toalha alinhamento" aria-pressed="false"><span class="nm">Barba desenhada</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 40</span></button>
-        <button type="button" class="svc-row" data-service="Barboterapia" data-price="55" data-duration="45" data-cat="barba" data-search="barboterapia massagem esfoliação hidratação" aria-pressed="false"><span class="nm">Barboterapia</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 55</span></button>
+        <button type="button" class="svc-row" data-service="Combo corte + barba" data-price="75" data-duration="70" data-cat="barba" data-search="combo corte barba completo pacote" aria-pressed="false"><span class="nm">Combo corte + barba</span><span class="dots"></span><span class="dt">70 min</span><span class="pr">R$ 75,00</span></button>
+        <button type="button" class="svc-row" data-service="Barba desenhada" data-price="40" data-duration="30" data-cat="barba" data-search="barba desenho navalha toalha alinhamento" aria-pressed="false"><span class="nm">Barba desenhada</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 40,00</span></button>
+        <button type="button" class="svc-row" data-service="Barboterapia" data-price="55" data-duration="45" data-cat="barba" data-search="barboterapia massagem esfoliação hidratação" aria-pressed="false"><span class="nm">Barboterapia</span><span class="dots"></span><span class="dt">45 min</span><span class="pr">R$ 55,00</span></button>
       </div>
       <div class="board-group" data-group="extras">
         <h3>Extras</h3>
-        <button type="button" class="svc-row" data-service="Sobrancelha" data-price="20" data-duration="15" data-cat="extras" data-search="sobrancelha desenho alinhamento" aria-pressed="false"><span class="nm">Sobrancelha</span><span class="dots"></span><span class="dt">15 min</span><span class="pr">R$ 20</span></button>
-        <button type="button" class="svc-row" data-service="Pigmentação de barba" data-price="35" data-duration="30" data-cat="extras" data-search="pigmentação barba cobertura cor" aria-pressed="false"><span class="nm">Pigmentação de barba</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 35</span></button>
+        <button type="button" class="svc-row" data-service="Sobrancelha" data-price="20" data-duration="15" data-cat="extras" data-search="sobrancelha desenho alinhamento" aria-pressed="false"><span class="nm">Sobrancelha</span><span class="dots"></span><span class="dt">15 min</span><span class="pr">R$ 20,00</span></button>
+        <button type="button" class="svc-row" data-service="Pigmentação de barba" data-price="35" data-duration="30" data-cat="extras" data-search="pigmentação barba cobertura cor" aria-pressed="false"><span class="nm">Pigmentação de barba</span><span class="dots"></span><span class="dt">30 min</span><span class="pr">R$ 35,00</span></button>
       </div>
     </div>
-    <p class="hint" id="svcEmptyHint" hidden>Nenhum serviço encontrado para essa busca. Toque em “Todos” para ver a lista completa.</p>
+    <p class="sr-only" id="svcCount" aria-live="polite"></p>
+    <p class="hint" id="svcEmptyHint" role="status" hidden>Nenhum serviço encontrado para essa busca. Toque em “Todos” para ver a lista completa.</p>
   </section>
 
   <div class="stripe" aria-hidden="true" style="margin-top:38px"></div>
@@ -410,34 +452,37 @@
   <section class="section" id="agendar" aria-labelledby="agendar-titulo">
     <div class="section-head"><h2 id="agendar-titulo"><span class="num">03</span>Seu agendamento</h2><p>Escolha data e horário — a gente confirma no WhatsApp.</p></div>
     <div class="ticket">
-      <div class="stamps" aria-hidden="true"><span class="stamp on">1 · Serviço</span><span class="stamp on">2 · Data e hora</span><span class="stamp">3 · Confirmar</span></div>
+      <div class="stamps" aria-hidden="true"><span class="stamp">1 · Serviços</span><span class="stamp">2 · Data e hora</span><span class="stamp">3 · Confirmar</span></div>
+      <p class="sr-only">Etapas do agendamento: serviços, data e hora, confirmação.</p>
       <div id="sumEmpty" class="empty">Nenhum serviço selecionado ainda.<br>Toque em um serviço acima para começar.</div>
-      <div id="sumList" class="sum-list" aria-live="polite"></div>
-      <div class="total-row"><span>Total estimado</span><output id="sumTotal">R$ 0 · 0 min</output></div>
+      <div id="sumList" class="sum-list"></div>
+      <div class="total-row"><span>Total estimado</span><output id="sumTotal">R$ 0,00 · 0 min</output></div>
 
-      <span class="flabel" id="proLabel">Com quem prefere?</span>
+      <span class="flabel" id="proLabel">Profissional</span>
       <div class="seg2" role="group" aria-labelledby="proLabel" id="proGroup">
         <button type="button" data-pro="primeiro" aria-pressed="true">Primeiro disponível</button>
-        <button type="button" data-pro="preferencia" aria-pressed="false">Tenho preferência</button>
+        <button type="button" data-pro="preferencia" aria-pressed="false">Escolher profissional</button>
       </div>
       <div id="proPrefWrap" hidden>
         <label class="flabel" for="proPref">Nome do profissional</label>
         <input class="field" id="proPref" type="text" placeholder="Ex.: nome do barbeiro">
+        <p class="hint" style="margin-top:6px">Se deixar em branco, chamamos o primeiro barbeiro disponível.</p>
       </div>
 
       <span class="flabel" id="dateLabel">Dia</span>
       <div class="chips" id="dateChips" role="group" aria-labelledby="dateLabel"></div>
-      <span class="flabel" id="timeLabel">Horário preferido</span>
-      <div id="timeChips"><p class="hint">Escolha um dia para ver os horários.</p></div>
+      <span class="flabel" id="timeLabel">Horário (obrigatório)</span>
+      <div id="timeChips" role="group" aria-labelledby="timeLabel" aria-live="polite"><p class="hint">Escolha um dia para ver os horários.</p></div>
 
       <div class="perf">
-        <label class="flabel" for="custName">Seu nome</label>
-        <input class="field" id="custName" type="text" autocomplete="name" placeholder="Ex.: João Silva">
+        <label class="flabel" for="custName">Seu nome (obrigatório)</label>
+        <input class="field" id="custName" type="text" autocomplete="name" aria-required="true" placeholder="Ex.: João Silva">
         <label class="flabel" for="custPhone">WhatsApp (opcional)</label>
         <input class="field" id="custPhone" type="tel" autocomplete="tel" placeholder="(93) 9xxxx-xxxx">
         <label class="flabel" for="custNote">Observações</label>
         <textarea class="field" id="custNote" placeholder="Ex.: referência de estilo, alergia a algum produto…"></textarea>
-        <a class="btn btn--yellow btn--block" id="checkoutBtn" href="#" target="_blank" rel="noopener" aria-disabled="true" style="margin-top:16px;opacity:.45;pointer-events:none">Solicitar agendamento</a>
+        <a class="btn btn--yellow btn--block is-disabled" id="checkoutBtn" href="#" target="_blank" rel="noopener" aria-disabled="true" aria-describedby="checkoutHint">Solicitar agendamento</a>
+        <p class="hint" id="checkoutHint" role="status" aria-live="polite">Escolha um serviço, um dia e um horário para continuar.</p>
         <p style="margin:10px 2px 0;color:var(--muted);font-size:13px">Horário sujeito à confirmação da barbearia. Se estiver ocupado, oferecemos o próximo disponível.</p>
       </div>
     </div>
@@ -447,7 +492,7 @@
     <div class="section-head"><h2 id="avaliacoes-titulo"><span class="num">04</span>Quem já foi, aprovou</h2><p>Nota pública da LP Barbearia no Google.</p></div>
     <div class="review-panel">
       <div class="stars" aria-hidden="true">★★★★★</div>
-      <div class="score" aria-label="Nota 5 de 5">5,0</div>
+      <div class="score" role="img" aria-label="Nota 5 de 5">5,0</div>
       <p><strong>133 avaliações</strong> no Google</p>
       <p>Corte, atendimento e ambiente elogiados pelos clientes.</p>
       <a class="btn btn--yellow" href="https://www.google.com/maps/search/?api=1&amp;query=LP+Barbearia+Santarém+PA" target="_blank" rel="noopener">Ver avaliações no Google</a>
@@ -463,15 +508,15 @@
     <div class="info-grid">
       <div class="board">
         <h3>Horário de funcionamento</h3>
-        <div class="hours" id="hoursList">
-          <span data-day="1"><b>Segunda</b><span>09h às 19h30</span></span>
-          <span data-day="2"><b>Terça</b><span>09h às 19h30</span></span>
-          <span data-day="3"><b>Quarta</b><span>09h às 19h30</span></span>
-          <span data-day="4"><b>Quinta</b><span>09h às 19h30</span></span>
-          <span data-day="5"><b>Sexta</b><span>09h às 19h30</span></span>
-          <span data-day="6"><b>Sábado</b><span>09h às 20h</span></span>
-          <span data-day="0"><b>Domingo</b><span>09h às 12h</span></span>
-        </div>
+        <dl class="hours" id="hoursList">
+          <div class="hrow" data-day="1"><dt>Segunda</dt><dd>09h às 19h30</dd></div>
+          <div class="hrow" data-day="2"><dt>Terça</dt><dd>09h às 19h30</dd></div>
+          <div class="hrow" data-day="3"><dt>Quarta</dt><dd>09h às 19h30</dd></div>
+          <div class="hrow" data-day="4"><dt>Quinta</dt><dd>09h às 19h30</dd></div>
+          <div class="hrow" data-day="5"><dt>Sexta</dt><dd>09h às 19h30</dd></div>
+          <div class="hrow" data-day="6"><dt>Sábado</dt><dd>09h às 20h</dd></div>
+          <div class="hrow" data-day="0"><dt>Domingo</dt><dd>09h às 12h</dd></div>
+        </dl>
       </div>
       <div class="board">
         <h3>Visite ou chame</h3>
@@ -483,18 +528,19 @@
     </div>
   </section>
 
-  <footer class="site">
-    <p><strong style="color:var(--ink)">LP Barbearia</strong> · Av. Muiraquitã · Santarém-PA · Desde 2022</p>
-    <p>Demonstração criada pela <strong>Lume</strong> para apresentação comercial. Serviços, preços e fotos ilustrativas devem ser substituídos pelos dados oficiais do negócio antes da publicação.</p>
-  </footer>
 </main>
 
-<a class="order-bar" id="orderBar" href="#agendar" hidden><span id="orderBarText">Agendar · R$ 0 · 0 min</span><span>Continuar ›</span></a>
+<footer class="site wrap">
+  <p><strong style="color:var(--ink)">LP Barbearia</strong> · Av. Muiraquitã · Santarém-PA · Desde 2022</p>
+  <p>Demonstração criada pela <strong>Lume</strong> para apresentação comercial. Serviços, preços, fotos e dados de contato são ilustrativos e devem ser confirmados com o negócio antes da publicação.</p>
+</footer>
 
-<nav class="bottombar" aria-label="Seções do site">
+<a class="order-bar" id="orderBar" href="#agendar" hidden><span id="orderBarText">Agendar · R$ 0,00 · 0 min</span><span>Continuar ›</span></a>
+
+<nav class="bottombar" aria-label="Navegação inferior">
   <a href="#inicio" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
   <a href="#servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Serviços</a>
-  <a href="#agendar"><span class="count-badge" id="cartBadge">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar</a>
+  <a href="#agendar"><span class="count-badge" id="cartBadge" aria-hidden="true">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar</a>
   <a href="#informacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Info</a>
 </nav>
 
@@ -504,12 +550,15 @@
   var WHATSAPP = "5593988140517";
   var money = new Intl.NumberFormat("pt-BR", {style:"currency", currency:"BRL"});
   var pad = function(n){ return (n<10?"0":"") + n; };
+  function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
   var fmtMin = function(m){ return m >= 60 ? Math.floor(m/60) + "h" + (m%60 ? pad(m%60) : "") : m + " min"; };
   var HOURS = {0:[540,720], 1:[540,1170], 2:[540,1170], 3:[540,1170], 4:[540,1170], 5:[540,1170], 6:[540,1200]};
+  var STM_OFFSET_MIN = -180; /* Santarém-PA: UTC-3, sem horário de verão */
+  function stmNow(){ var d = new Date(); return new Date(d.getTime() + (STM_OFFSET_MIN + d.getTimezoneOffset()) * 60000); }
 
   /* Status aberto/fechado */
   function updateStatus(){
-    var now = new Date(); var day = now.getDay(); var mins = now.getHours()*60 + now.getMinutes();
+    var now = stmNow(); var day = now.getDay(); var mins = now.getHours()*60 + now.getMinutes();
     var h = HOURS[day]; var open = mins>=h[0] && mins<h[1];
     var chip = document.getElementById("statusChip"); var txt = document.getElementById("statusText");
     chip.classList.toggle("is-closed", !open);
@@ -517,9 +566,16 @@
     txt.textContent = open ? "Aberto agora · fecha às " + closeTxt : "Fechado no momento";
     document.getElementById("todayHours").textContent = pad(Math.floor(h[0]/60)) + "h às " + closeTxt;
     var row = document.querySelector('#hoursList [data-day="'+day+'"]');
-    if(row){ row.classList.add("today"); var b=row.querySelector("b"); if(b) b.textContent += " · hoje"; }
+    document.querySelectorAll('#hoursList .today').forEach(function(r){ r.classList.remove("today"); });
+    if(row) row.classList.add("today");
   }
-  updateStatus(); setInterval(updateStatus, 60000);
+  var lastDay = stmNow().getDay();
+  updateStatus();
+  setInterval(function(){
+    updateStatus();
+    var d = stmNow().getDay();
+    if(d !== lastDay){ lastDay = d; buildDates(); }
+  }, 60000);
 
   /* Seleção de serviços (carrossel + tabela sincronizados por nome) */
   var selected = {};
@@ -538,7 +594,7 @@
     document.querySelectorAll("[data-service]").forEach(function(el){
       var on = !!selected[el.getAttribute("data-service")];
       el.setAttribute("aria-pressed", String(on));
-      if(el.classList.contains("sel-btn")) el.textContent = on ? "Selecionado ✓" : "Selecionar";
+      if(el.classList.contains("sel-btn")){ el.textContent = on ? "Selecionado ✓" : "Selecionar"; el.setAttribute("aria-label", (on ? "Remover " : "Selecionar ") + el.getAttribute("data-service")); }
     });
   }
   function updateBar(){
@@ -563,6 +619,8 @@
     sumEmpty.style.display = selCount() ? "none" : "";
     sumTotal.textContent = money.format(selTotal()) + " · " + fmtMin(selDuration());
     badge.textContent = selCount(); badge.classList.toggle("show", selCount()>0);
+    var agLink = document.querySelector('.bottombar a[href="#agendar"]');
+    if(agLink) agLink.setAttribute("aria-label", "Agendar" + (selCount() ? ", " + selCount() + " serviços selecionados" : ""));
     syncToggles(); updateBar(); renderTimes(); updateCheckout();
   }
   document.querySelectorAll("[data-service]").forEach(function(el){
@@ -576,25 +634,36 @@
   function refresh(){ renderSummary(); }
 
   /* Busca + filtro por categoria (carrossel e tabela) */
-  var currentFilter = "all"; var currentTerm = "";
+  var currentFilter = "all"; var currentTerm = ""; var currentTermRaw = "";
   function applyFilter(){
-    var visibleBoard = 0;
+    var visibleBoard = 0; var visiblePop = 0;
     document.querySelectorAll(".pop-card").forEach(function(card){
       var okCat = currentFilter==="all" || card.getAttribute("data-cat")===currentFilter;
-      var hay = ((card.getAttribute("data-name")||"") + " " + (card.getAttribute("data-search")||"")).toLowerCase();
+      var hay = norm((card.getAttribute("data-name")||"") + " " + (card.getAttribute("data-search")||""));
       card.hidden = !(okCat && (!currentTerm || hay.indexOf(currentTerm)!==-1));
+      if(!card.hidden) visiblePop++;
     });
+    document.getElementById("popTrack").hidden = visiblePop===0;
     document.querySelectorAll(".board-group").forEach(function(group){
       var anyVisible = false;
       group.querySelectorAll(".svc-row").forEach(function(row){
         var okCat = currentFilter==="all" || row.getAttribute("data-cat")===currentFilter;
-        var hay = ((row.getAttribute("data-service")||"") + " " + (row.getAttribute("data-search")||"")).toLowerCase();
+        var hay = norm((row.getAttribute("data-service")||"") + " " + (row.getAttribute("data-search")||""));
         row.hidden = !(okCat && (!currentTerm || hay.indexOf(currentTerm)!==-1));
         if(!row.hidden){ anyVisible = true; visibleBoard++; }
       });
       group.hidden = !anyVisible;
     });
-    document.getElementById("svcEmptyHint").hidden = visibleBoard>0;
+    var hint = document.getElementById("svcEmptyHint");
+    var count = document.getElementById("svcCount");
+    if(count) count.textContent = visibleBoard + (visibleBoard===1 ? " serviço encontrado" : " serviços encontrados");
+    if(visibleBoard>0){ hint.hidden = true; }
+    else {
+      hint.hidden = false;
+      hint.textContent = currentTermRaw
+        ? "Nenhum serviço para “" + currentTermRaw + "”. Limpe a busca para ver tudo."
+        : "Nenhum serviço nesta categoria. Toque em “Todos”.";
+    }
   }
   document.getElementById("svcFilters").addEventListener("click", function(e){
     var btn = e.target.closest("button[data-filter]"); if(!btn) return;
@@ -603,7 +672,7 @@
     applyFilter();
   });
   document.getElementById("svcSearch").addEventListener("input", function(){
-    currentTerm = this.value.trim().toLowerCase(); applyFilter();
+    currentTermRaw = this.value.trim(); currentTerm = norm(currentTermRaw); applyFilter();
   });
 
   /* Profissional */
@@ -621,13 +690,13 @@
   var dateByIso = {}; var selectedDate = null; var selectedTime = null;
   function isoOf(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
   function buildDates(){
-    var wrap = document.getElementById("dateChips"); wrap.innerHTML = "";
-    var today = new Date(); today.setHours(0,0,0,0);
+    var wrap = document.getElementById("dateChips"); wrap.innerHTML = ""; dateByIso = {};
+    var today = stmNow(); today.setHours(0,0,0,0);
     for(var i=0;i<7;i++){
       var d = new Date(today); d.setDate(today.getDate()+i);
       var iso = isoOf(d); dateByIso[iso] = d;
       var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "chip-btn"; btn.setAttribute("aria-pressed","false"); btn.dataset.iso = iso;
+      btn.type = "button"; btn.className = "chip-btn"; btn.setAttribute("aria-pressed", String(iso===selectedDate)); btn.dataset.iso = iso;
       var wk = d.toLocaleDateString("pt-BR", {weekday:"short"}).replace(".","");
       btn.innerHTML = "<span></span><small></small>";
       btn.querySelector("span").textContent = i===0 ? "Hoje" : (i===1 ? "Amanhã" : wk);
@@ -639,6 +708,8 @@
       }); })(iso);
       wrap.appendChild(btn);
     }
+    if(selectedDate && !dateByIso[selectedDate]){ selectedDate = null; selectedTime = null; }
+    if(selectedDate) renderTimes();
   }
 
   /* Horários do dia escolhido */
@@ -647,7 +718,7 @@
     if(!selectedDate){ box.innerHTML = '<p class="hint">Escolha um dia para ver os horários.</p>'; return; }
     var d = dateByIso[selectedDate]; var h = HOURS[d.getDay()];
     var dur = selDuration() || 30;
-    var now = new Date(); var isToday = isoOf(now) === selectedDate;
+    var now = stmNow(); var isToday = isoOf(now) === selectedDate;
     var nowMin = now.getHours()*60 + now.getMinutes();
     var slots = [];
     for(var t=h[0]; t+dur<=h[1]; t+=30){ if(!(isToday && t<=nowMin)) slots.push(t); }
@@ -659,7 +730,7 @@
       var inG = remaining.filter(function(t){ return t < g[1]; });
       remaining = remaining.filter(function(t){ return t >= g[1]; });
       if(!inG.length) return;
-      html += '<div class="slot-group"><h4>' + g[0] + '</h4><div class="chips">';
+      html += '<div class="slot-group"><h3>' + g[0] + '</h3><div class="chips">';
       inG.forEach(function(t){
         html += '<button type="button" class="chip-btn" data-time="' + t + '" aria-pressed="' + (selectedTime===t) + '">' + pad(Math.floor(t/60)) + ":" + pad(t%60) + "</button>";
       });
@@ -680,14 +751,31 @@
   var nameInput = document.getElementById("custName");
   var phoneInput = document.getElementById("custPhone");
   var noteInput = document.getElementById("custNote");
+  function updateStamps(){
+    var st = document.querySelectorAll(".stamp");
+    if(!st.length) return;
+    st[0].classList.toggle("on", selCount()>0);
+    st[1].classList.toggle("on", !!selectedDate && selectedTime!==null);
+    st[2].classList.toggle("on", !!selectedDate && selectedTime!==null && !!nameInput.value.trim());
+  }
   function updateCheckout(){
-    var enabled = selCount()>0 && !!selectedDate && selectedTime!==null;
-    checkout.style.opacity = enabled ? "" : ".45";
-    checkout.style.pointerEvents = enabled ? "" : "none";
+    var missing = [];
+    if(!selCount()) missing.push("serviço");
+    if(!selectedDate) missing.push("dia");
+    if(selectedTime===null) missing.push("horário");
+    if(!nameInput.value.trim()) missing.push("seu nome");
+    var enabled = missing.length===0;
+    checkout.classList.toggle("is-disabled", !enabled);
     checkout.setAttribute("aria-disabled", String(!enabled));
+    checkout.setAttribute("tabindex", enabled ? "0" : "-1");
+    var hint = document.getElementById("checkoutHint");
+    if(hint) hint.textContent = enabled
+      ? "Tudo pronto! Toque em “Solicitar agendamento” para abrir o WhatsApp."
+      : "Para continuar, escolha: " + missing.join(", ") + ".";
+    updateStamps();
     if(!enabled){ checkout.removeAttribute("href"); return; }
     var d = dateByIso[selectedDate];
-    var dateTxt = d.toLocaleDateString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit"}).replace(/\.$/,"") + " às " + pad(Math.floor(selectedTime/60)) + ":" + pad(selectedTime%60);
+    var dateTxt = d.toLocaleDateString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit"}).replace(/\./g,"") + " às " + pad(Math.floor(selectedTime/60)) + ":" + pad(selectedTime%60);
     var lines = ["Olá! Quero agendar na LP Barbearia:"];
     Object.keys(selected).forEach(function(n){ var it=selected[n]; lines.push("• " + n + " (" + fmtMin(it.duration) + ") — " + money.format(it.price)); });
     lines.push("Duração estimada: " + fmtMin(selDuration()));
@@ -695,7 +783,7 @@
     var pref = document.getElementById("proPref").value.trim();
     lines.push("Profissional: " + (proMode==="preferencia" && pref ? pref : "Primeiro disponível"));
     lines.push("Total estimado: " + money.format(selTotal()));
-    var nm = nameInput.value.trim(); if(nm) lines.push("Nome: " + nm);
+    lines.push("Nome: " + nameInput.value.trim());
     var ph = phoneInput.value.trim(); if(ph) lines.push("Telefone: " + ph);
     var note = noteInput.value.trim(); if(note) lines.push("Observações: " + note);
     checkout.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -705,13 +793,16 @@
   noteInput.addEventListener("input", updateCheckout);
 
   /* Tab ativa + barra some na seção de agendamento */
-  var tabs = document.querySelectorAll(".bottombar a");
+  var navLinks = document.querySelectorAll(".bottombar a, .topbar nav a");
   ["inicio","servicos","agendar","informacoes"].forEach(function(id){
     var el = document.getElementById(id); if(!el) return;
     new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(en.isIntersecting){
-          tabs.forEach(function(t){ t.toggleAttribute("aria-current", t.getAttribute("href")==="#"+id); });
+          navLinks.forEach(function(t){
+            if(t.getAttribute("href")==="#"+id){ t.setAttribute("aria-current","true"); }
+            else { t.removeAttribute("aria-current"); }
+          });
         }
         if(id==="agendar"){ agendarVisible = en.isIntersecting; updateBar(); }
       });
